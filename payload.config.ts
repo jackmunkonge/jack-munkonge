@@ -1,23 +1,45 @@
 import { postgresAdapter } from "@payloadcms/db-postgres";
+import { cloudStoragePlugin } from "@payloadcms/plugin-cloud-storage";
 import { lexicalEditor } from "@payloadcms/richtext-lexical";
 import path from "node:path";
 import { buildConfig } from "payload";
 import { fileURLToPath } from "node:url";
 import sharp from "sharp";
+import { Clients } from "./collections/Clients";
+import { ContactMessages } from "./collections/ContactMessages";
+import { Media } from "./collections/Media";
+import { Projects } from "./collections/Projects";
+import { Proposals } from "./collections/Proposals";
 import { Users } from "./collections/Users";
+import { Homepage } from "./globals/Homepage";
+import { SiteSettings } from "./globals/SiteSettings";
 import { strictSsl } from "./lib/database-url";
 import { getEnv } from "./lib/env";
+import { netlifyBlobsAdapter, openStore } from "./lib/netlify-blobs-adapter";
+import { blobsTarget } from "./lib/storage";
+import { MAX_UPLOAD_BYTES } from "./lib/uploads";
 
 // `import.meta.dirname` is undefined once Next has bundled this file.
 const dirname = path.dirname(fileURLToPath(import.meta.url));
 const env = getEnv();
+const blobs = blobsTarget();
 
 export default buildConfig({
   admin: {
     user: Users.slug,
     importMap: { baseDir: dirname },
   },
-  collections: [Users],
+  collections: [Users, Media, Clients, Projects, Proposals, ContactMessages],
+  globals: [SiteSettings, Homepage],
+  plugins: [
+    cloudStoragePlugin({
+      enabled: blobs !== null,
+      // The storage columns must exist everywhere, or local migrations would drop them from production.
+      alwaysInsertFields: true,
+      collections: { media: { adapter: blobs && netlifyBlobsAdapter(() => openStore(blobs)) } },
+    }),
+  ],
+  upload: { limits: { fileSize: MAX_UPLOAD_BYTES }, abortOnLimit: true, responseOnLimit: "Images must be 4 MB or smaller." },
   db: postgresAdapter({
     pool: { connectionString: strictSsl(env.DATABASE_URL) },
     // Schema changes only ever happen through migrations, so dev and production cannot drift apart.
