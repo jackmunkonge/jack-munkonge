@@ -1,7 +1,11 @@
-# Netlify's Next.js adapter is applied automatically and is deliberately not pinned.
 [build]
   command = "npm run build:netlify"
   publish = ".next"
 
 [build.environment]
   NODE_VERSION = "24"
+
+# Declared explicitly: without it Netlify published the raw `.next` folder as static files, so every route
+# returned 404. No version is set in package.json, so Netlify keeps the adapter up to date.
+[[plugins]]
+  package = "@netlify/plugin-nextjs"
