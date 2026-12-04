@@ -1,4 +1,6 @@
 import type { CollectionConfig } from "payload";
+import { CACHE_TAGS } from "../lib/cache-tags";
+import { revalidates } from "../lib/revalidate";
 import { checkSlugFormat } from "../lib/slug";
 import { checkWebUrl } from "../lib/url";
 
@@ -6,6 +8,7 @@ export const Projects: CollectionConfig = {
   slug: "projects",
   admin: { useAsTitle: "title", defaultColumns: ["title", "client", "year", "featured", "order"] },
   defaultSort: "order",
+  hooks: revalidates(CACHE_TAGS.homepage),
   fields: [
     { name: "title", type: "text", required: true },
     {

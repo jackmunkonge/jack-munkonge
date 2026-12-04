@@ -4,6 +4,8 @@ import type { NextConfig } from "next";
 const nextConfig: NextConfig = {
   cacheComponents: true,
   partialPrefetching: true,
+  // The admin and the site have separate root layouts, so unmatched addresses need their own 404 page.
+  experimental: { globalNotFound: true },
   // Netlify sets NETLIFY during its build; see lib/storage.ts.
   env: process.env.NETLIFY === "true" ? { USE_NETLIFY_BLOBS: "true" } : {},
   turbopack: {

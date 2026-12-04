@@ -1,27 +1,83 @@
 @import "tailwindcss";
 
-/* Semantic tokens. The portfolio palette and type scale arrive with the homepage. */
+/* A quiet, monochrome palette: images provide the colour. */
 :root {
   --bg-canvas: #f5f3ee;
-  --bg-surface: #ffffff;
+  --bg-surface: #fbfaf7;
   --text-primary: #141414;
+  --text-muted: #68645c; /* 5.3:1 on the canvas */
   --border-default: #d9d5cc;
-  --border-strong: #d9d5cc;
+  --border-strong: #bdb8ad;
+  --page-x: clamp(20px, 5vw, 80px);
+  --section-y: clamp(72px, 11vw, 176px);
 }
 
 @theme inline {
   --color-bg-canvas: var(--bg-canvas);
   --color-bg-surface: var(--bg-surface);
   --color-text-primary: var(--text-primary);
+  --color-text-muted: var(--text-muted);
   --color-border-default: var(--border-default);
   --color-border-strong: var(--border-strong);
+  --font-serif: var(--font-instrument-serif), ui-serif, Georgia, serif;
+  --font-sans: var(--font-inter-tight), ui-sans-serif, system-ui, sans-serif;
   --shadow-card: 0 1px 2px rgba(20, 20, 20, 0.06), 0 8px 24px -8px rgba(20, 20, 20, 0.05);
   --shadow-floating: 0 4px 8px rgba(20, 20, 20, 0.1), 0 24px 48px -12px rgba(20, 20, 20, 0.12);
+}
+
+/* Fluid type: each step scales with the viewport between a phone and a wide desktop. */
+@theme {
+  --text-label: 0.75rem;
+  --text-label--letter-spacing: 0.12em;
+  --text-body: clamp(1rem, 0.96rem + 0.2vw, 1.125rem);
+  --text-body--line-height: 1.6;
+  --text-lead: clamp(1.25rem, 1.1rem + 0.7vw, 1.75rem);
+  --text-lead--line-height: 1.45;
+  --text-title: clamp(2rem, 1.45rem + 2.4vw, 3.75rem);
+  --text-title--line-height: 1.05;
+  --text-display: clamp(2.75rem, 1.4rem + 5.8vw, 7.25rem);
+  --text-display--line-height: 0.98;
+  --text-wordmark: clamp(3.25rem, 14.5vw, 14rem);
+  --text-wordmark--line-height: 0.9;
 }
 
 body {
   background: var(--bg-canvas);
   color: var(--text-primary);
+  font-family: var(--font-sans);
+}
+
+@utility page-x {
+  padding-inline: var(--page-x);
+}
+@utility section-y {
+  padding-block: var(--section-y);
+}
+/* Lets an image run to the screen edges from inside a padded section. */
+@utility bleed-x {
+  margin-inline: calc(var(--page-x) * -1);
+}
+@utility label {
+  font-size: var(--text-label);
+  letter-spacing: var(--text-label--letter-spacing);
+  text-transform: uppercase;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+
+  /* Fade up as an element scrolls into view. Browsers without scroll timelines simply show it. */
+  @supports (animation-timeline: view()) {
+    .reveal {
+      animation: reveal linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 40%;
+    }
+  }
+}
+@keyframes reveal {
+  from { opacity: 0; transform: translateY(24px); }
+  to { opacity: 1; transform: none; }
 }
 
 /* Tailwind v4 preflight leaves buttons with the default cursor. */
