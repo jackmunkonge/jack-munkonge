@@ -1,0 +1,48 @@
+@import "tailwindcss";
+
+/* Semantic tokens. The portfolio palette and type scale arrive with the homepage. */
+:root {
+  --bg-canvas: #f5f3ee;
+  --bg-surface: #ffffff;
+  --text-primary: #141414;
+  --border-default: #d9d5cc;
+  --border-strong: #d9d5cc;
+}
+
+@theme inline {
+  --color-bg-canvas: var(--bg-canvas);
+  --color-bg-surface: var(--bg-surface);
+  --color-text-primary: var(--text-primary);
+  --color-border-default: var(--border-default);
+  --color-border-strong: var(--border-strong);
+  --shadow-card: 0 1px 2px rgba(20, 20, 20, 0.06), 0 8px 24px -8px rgba(20, 20, 20, 0.05);
+  --shadow-floating: 0 4px 8px rgba(20, 20, 20, 0.1), 0 24px 48px -12px rgba(20, 20, 20, 0.12);
+}
+
+body {
+  background: var(--bg-canvas);
+  color: var(--text-primary);
+}
+
+/* Tailwind v4 preflight leaves buttons with the default cursor. */
+button:not(:disabled),
+[role="button"]:not([aria-disabled="true"]) {
+  cursor: pointer;
+}
+
+/* Bottom-drawer entrance (below lg only; desktop renders the same markup inline). */
+@keyframes sheet-up {
+  from { transform: translateY(100%); }
+  to { transform: translateY(0); }
+}
+@keyframes sheet-fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@media (max-width: 1023.98px) {
+  .sheet-up { animation: sheet-up 0.25s cubic-bezier(0.32, 0.72, 0, 1); }
+  .sheet-fade { animation: sheet-fade 0.2s ease-out; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sheet-up, .sheet-fade { animation: none; }
+}
