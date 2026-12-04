@@ -34,6 +34,8 @@ const richText = (...paragraphs: string[]) => {
 async function seed() {
   const demoPassword = required("SEED_DEMO_PASSWORD");
   const payload = await getPayload({ config });
+  // This script runs outside Next, so there is no page cache to clear.
+  const context = { disableRevalidate: true };
   const log = (message: string) => payload.logger.info(message);
   const target = blobsTarget();
   log(`Files go to ${target ? `Netlify Blobs (${target.mode})` : "the local media/ folder"}.`);
@@ -42,7 +44,7 @@ async function seed() {
     (await payload.find({ collection, where: { [field]: { equals: value } }, limit: 1, depth: 0 })).docs[0];
 
   if ((await payload.count({ collection: "users" })).totalDocs === 0) {
-    await payload.create({
+    await payload.create({ context,
       collection: "users",
       data: { email: required("SEED_ADMIN_EMAIL"), password: required("SEED_ADMIN_PASSWORD") },
     });
@@ -57,7 +59,7 @@ async function seed() {
       .jpeg()
       .toBuffer();
     const name = `${alt.toLowerCase().replace(/[^a-z0-9]+/g, "-")}.jpg`;
-    const doc = await payload.create({
+    const doc = await payload.create({ context,
       collection: "media",
       data: { alt },
       file: { data, name, mimetype: "image/jpeg", size: data.length },
@@ -72,7 +74,7 @@ async function seed() {
     ["Meridian Gallery", "Arts"],
   ].entries()) {
     const found = await exists("clients", "name", name);
-    const doc = found ?? (await payload.create({ collection: "clients", data: { name, sector, featured: true, order: index } }));
+    const doc = found ?? (await payload.create({ context, collection: "clients", data: { name, sector, featured: true, order: index } }));
     clientIds.push(Number(doc.id));
   }
 
@@ -88,7 +90,7 @@ async function seed() {
       continue;
     }
     const { tone, ...data } = project;
-    const doc = await payload.create({
+    const doc = await payload.create({ context,
       collection: "projects",
       data: {
         ...data,
@@ -104,7 +106,7 @@ async function seed() {
   }
 
   if (!(await payload.findGlobal({ slug: "siteSettings", depth: 0 })).name) {
-    await payload.updateGlobal({
+    await payload.updateGlobal({ context,
       slug: "siteSettings",
       data: {
         name: "Jack Munkonge",
@@ -114,7 +116,7 @@ async function seed() {
         githubUrl: "https://github.com/jackmunkonge",
       },
     });
-    await payload.updateGlobal({
+    await payload.updateGlobal({ context,
       slug: "homepage",
       data: {
         heroStatement: richText("Quiet, considered software for people who care how it feels."),
@@ -129,7 +131,7 @@ async function seed() {
 
   if (!(await exists("proposals", "slug", "demo"))) {
     const image = Number(await placeholder("Demo proposal image", "#6e6a62"));
-    await payload.create({
+    await payload.create({ context,
       collection: "proposals",
       data: {
         title: "Demo proposal",

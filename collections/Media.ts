@@ -1,5 +1,7 @@
 import { APIError, type CollectionConfig } from "payload";
 import { isAdmin } from "../lib/access";
+import { CACHE_TAGS } from "../lib/cache-tags";
+import { revalidates } from "../lib/revalidate";
 import { MAX_UPLOAD_BYTES } from "../lib/uploads";
 
 export const Media: CollectionConfig = {
@@ -25,6 +27,8 @@ export const Media: CollectionConfig = {
     ],
   },
   hooks: {
+    // Images appear on the homepage and as the default sharing image.
+    ...revalidates(CACHE_TAGS.homepage, CACHE_TAGS.settings),
     // The request parser already enforces this for HTTP uploads; this also covers the Local API.
     beforeValidate: [
       ({ data, req }) => {

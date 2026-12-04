@@ -1,4 +1,5 @@
 import { postgresAdapter } from "@payloadcms/db-postgres";
+import { resendAdapter } from "@payloadcms/email-resend";
 import { cloudStoragePlugin } from "@payloadcms/plugin-cloud-storage";
 import { lexicalEditor } from "@payloadcms/richtext-lexical";
 import path from "node:path";
@@ -10,9 +11,11 @@ import { ContactMessages } from "./collections/ContactMessages";
 import { Media } from "./collections/Media";
 import { Projects } from "./collections/Projects";
 import { Proposals } from "./collections/Proposals";
+import { RateLimits } from "./collections/RateLimits";
 import { Users } from "./collections/Users";
 import { Homepage } from "./globals/Homepage";
 import { SiteSettings } from "./globals/SiteSettings";
+import { CONTACT_ADDRESS } from "./lib/contact-email";
 import { strictSsl } from "./lib/database-url";
 import { getEnv } from "./lib/env";
 import { netlifyBlobsAdapter, openStore } from "./lib/netlify-blobs-adapter";
@@ -29,7 +32,7 @@ export default buildConfig({
     user: Users.slug,
     importMap: { baseDir: dirname },
   },
-  collections: [Users, Media, Clients, Projects, Proposals, ContactMessages],
+  collections: [Users, Media, Clients, Projects, Proposals, ContactMessages, RateLimits],
   globals: [SiteSettings, Homepage],
   plugins: [
     cloudStoragePlugin({
@@ -47,6 +50,10 @@ export default buildConfig({
     migrationDir: path.resolve(dirname, "migrations"),
   }),
   editor: lexicalEditor(),
+  // Without a key (local development and tests) Payload prints emails to the console instead.
+  email: env.RESEND_API_KEY
+    ? resendAdapter({ apiKey: env.RESEND_API_KEY, defaultFromAddress: CONTACT_ADDRESS, defaultFromName: "Jack Munkonge" })
+    : undefined,
   secret: env.PAYLOAD_SECRET,
   sharp,
   typescript: { outputFile: path.resolve(dirname, "payload-types.ts") },
