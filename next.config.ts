@@ -8,6 +8,8 @@ const nextConfig: NextConfig = {
   experimental: { globalNotFound: true },
   // Netlify sets NETLIFY during its build; see lib/storage.ts.
   env: process.env.NETLIFY === "true" ? { USE_NETLIFY_BLOBS: "true" } : {},
+  // Read from disk while drawing a PDF, which the build cannot work out by itself.
+  outputFileTracingIncludes: { "/\\[proposal\\]/document": ["./lib/pdf/fonts/*"] },
   turbopack: {
     rules: {
       "*.css": {
