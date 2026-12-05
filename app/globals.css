@@ -37,8 +37,6 @@
   --text-title--line-height: 1.05;
   --text-display: clamp(2.75rem, 1.4rem + 5.8vw, 7.25rem);
   --text-display--line-height: 0.98;
-  --text-wordmark: clamp(3.25rem, 14.5vw, 14rem);
-  --text-wordmark--line-height: 0.9;
 }
 
 body {

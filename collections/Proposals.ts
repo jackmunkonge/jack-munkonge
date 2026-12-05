@@ -47,6 +47,8 @@ export const Proposals: CollectionConfig = {
       type: "text",
       virtual: true,
       admin: {
+        // Payload makes virtual fields read-only unless told otherwise.
+        readOnly: false,
         position: "sidebar",
         autoComplete: "off",
         description: `At least ${MIN_PASSWORD_LENGTH} characters. Leave blank to keep the current password.`,
