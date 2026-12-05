@@ -1,11 +1,9 @@
 import type { Metadata } from "next";
-import { cookies } from "next/headers";
 import { notFound } from "next/navigation";
 import { Gate } from "@/components/proposal/Gate";
 import { Placeholder } from "@/components/proposal/Placeholder";
 import { ScrollProposal } from "@/components/proposal/ScrollProposal";
-import { getEnv } from "@/lib/env";
-import { accessCookieName, verifyToken } from "@/lib/proposal-access";
+import { hasAccess } from "@/lib/proposal-session";
 import { findViewableProposal, getProposalContent } from "@/lib/proposals";
 import { unlock } from "./actions";
 
@@ -21,8 +19,7 @@ export default async function ProposalPage({ params }: PageProps<"/[proposal]">)
   const proposal = await findViewableProposal((await params).proposal);
   if (!proposal) notFound();
 
-  const token = (await cookies()).get(accessCookieName(proposal.slug))?.value;
-  const unlocked = Boolean(token) && verifyToken(proposal, token!, getEnv().PROPOSAL_COOKIE_SECRET);
+  const unlocked = await hasAccess(proposal);
 
   return (
     <main>
