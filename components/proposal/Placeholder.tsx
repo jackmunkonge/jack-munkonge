@@ -1,6 +1,6 @@
 import type { Proposal } from "@/payload-types";
 
-/** Stands in for the scroll experience until the block renderers exist. */
+/** For a live proposal that has no sections yet. */
 export function Placeholder({ proposal }: { proposal: Pick<Proposal, "title" | "clientName"> }) {
   return (
     <div className="page-x flex min-h-dvh flex-col items-start justify-center gap-6 py-16">

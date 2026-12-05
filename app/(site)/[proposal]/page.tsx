@@ -3,9 +3,10 @@ import { cookies } from "next/headers";
 import { notFound } from "next/navigation";
 import { Gate } from "@/components/proposal/Gate";
 import { Placeholder } from "@/components/proposal/Placeholder";
+import { ScrollProposal } from "@/components/proposal/ScrollProposal";
 import { getEnv } from "@/lib/env";
 import { accessCookieName, verifyToken } from "@/lib/proposal-access";
-import { findViewableProposal } from "@/lib/proposals";
+import { findViewableProposal, getProposalContent } from "@/lib/proposals";
 import { unlock } from "./actions";
 
 // Nothing here can be shown before the database and cookie have been read, so there is no instant shell.
@@ -25,7 +26,13 @@ export default async function ProposalPage({ params }: PageProps<"/[proposal]">)
 
   return (
     <main>
-      {unlocked ? <Placeholder proposal={proposal} /> : <Gate clientName={proposal.clientName} action={unlock.bind(null, proposal.slug)} />}
+      {!unlocked ? (
+        <Gate clientName={proposal.clientName} action={unlock.bind(null, proposal.slug)} />
+      ) : proposal.sections?.length ? (
+        <ScrollProposal proposal={await getProposalContent(proposal.id)} />
+      ) : (
+        <Placeholder proposal={proposal} />
+      )}
     </main>
   );
 }
