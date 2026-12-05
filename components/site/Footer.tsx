@@ -1,7 +1,7 @@
 import type { SiteSetting } from "@/payload-types";
 
-export function Footer({ settings }: { settings: Pick<SiteSetting, "name" | "email" | "linkedinUrl" | "githubUrl"> }) {
-  const { name, email, linkedinUrl, githubUrl } = settings;
+export function Footer({ settings }: { settings: Pick<SiteSetting, "email" | "linkedinUrl" | "githubUrl"> }) {
+  const { email, linkedinUrl, githubUrl } = settings;
   const links = [
     { label: email, href: `mailto:${email}` },
     { label: "LinkedIn", href: linkedinUrl },
@@ -9,7 +9,7 @@ export function Footer({ settings }: { settings: Pick<SiteSetting, "name" | "ema
   ].filter((link): link is { label: string; href: string } => Boolean(link.href));
 
   return (
-    <footer className="page-x overflow-hidden border-t border-border-default pt-10 pb-[max(2rem,env(safe-area-inset-bottom))]">
+    <footer className="page-x border-t border-border-default pt-10 pb-[max(2rem,env(safe-area-inset-bottom))]">
       <ul className="flex flex-col gap-x-10 md:flex-row">
         {links.map((link) => (
           <li key={link.href}>
@@ -23,9 +23,6 @@ export function Footer({ settings }: { settings: Pick<SiteSetting, "name" | "ema
           </li>
         ))}
       </ul>
-      <p aria-hidden className="mt-16 font-serif text-wordmark wrap-break-word">
-        {name}
-      </p>
     </footer>
   );
 }
