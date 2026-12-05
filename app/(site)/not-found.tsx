@@ -1,5 +1,9 @@
 import { NotFoundMessage } from "@/components/site/NotFoundMessage";
 
 export default function NotFound() {
-  return <NotFoundMessage />;
+  return (
+    <main>
+      <NotFoundMessage />
+    </main>
+  );
 }
