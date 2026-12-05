@@ -1,6 +1,4 @@
 import type { Metadata } from "next";
-import { Footer } from "@/components/site/Footer";
-import { Nav } from "@/components/site/Nav";
 import { getSettings } from "@/lib/content";
 import { getEnv } from "@/lib/env";
 import { fontVariables } from "../fonts";
@@ -18,18 +16,10 @@ export async function generateMetadata(): Promise<Metadata> {
   };
 }
 
-export default async function SiteLayout({ children }: { children: React.ReactNode }) {
-  const settings = await getSettings();
+export default function SiteLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en" className={`${fontVariables} antialiased`} data-scroll-behavior="smooth">
-      <body className="text-body">
-        <a href="#main" className="sr-only focus:not-sr-only focus:absolute focus:top-3 focus:left-3 focus:z-50 focus:bg-bg-surface focus:px-4 focus:py-3">
-          Skip to content
-        </a>
-        <Nav name={settings.name} />
-        <main id="main">{children}</main>
-        <Footer settings={settings} />
-      </body>
+      <body className="text-body">{children}</body>
     </html>
   );
 }
