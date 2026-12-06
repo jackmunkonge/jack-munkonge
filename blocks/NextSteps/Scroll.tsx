@@ -14,9 +14,9 @@ export function NextStepsScroll({ block }: BlockProps<"nextSteps">) {
         {Boolean(block.steps?.length) && (
           <ol className="border-b border-border-default">
             {block.steps!.map((step, index) => (
-              <li key={step.id ?? index} className="flex items-center gap-8 border-t border-border-default py-5.5 wrap-anywhere">
-                <span className="font-display text-index text-text-accent">{String(index + 1).padStart(2, "0")}</span>
-                <span className="font-display text-subtitle">{step.text}</span>
+              <li key={step.id ?? index} className="flex items-center gap-8 border-t border-border-default py-5.5">
+                <span className="shrink-0 whitespace-nowrap font-display text-index text-text-accent">{String(index + 1).padStart(2, "0")}</span>
+                <span className="min-w-0 font-display text-subtitle wrap-anywhere">{step.text}</span>
               </li>
             ))}
           </ol>
