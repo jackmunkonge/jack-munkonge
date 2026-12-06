@@ -18,11 +18,17 @@ interface HeroProps {
   disciplines: string[];
   /** The project shown as a plate beneath the introduction. */
   featured?: Project;
+  /** The full-width image; when it has none, the featured project's cover stands in. */
+  feature?: Homepage["feature"];
 }
 
-export function Hero({ statement, intro, fallback, eyebrow, disciplines, featured }: HeroProps) {
-  const cover = typeof featured?.cover === "object" ? featured.cover : null;
+export function Hero({ statement, intro, fallback, eyebrow, disciplines, featured, feature }: HeroProps) {
+  const chosen = typeof feature?.image === "object" ? feature.image : null;
+  const projectCover = typeof featured?.cover === "object" ? featured.cover : null;
+  const image = chosen ?? projectCover;
   const client = typeof featured?.client === "object" ? featured.client?.name : null;
+  const caption = chosen ? feature?.caption : [featured?.title, client && `for ${client}`].filter(Boolean).join(", ");
+  const detail = chosen ? feature?.detail : featured?.year;
   return (
     <>
       <section className="page-x flex flex-col gap-14 pt-20 pb-20 md:gap-22 md:pt-34 md:pb-28">
@@ -56,17 +62,20 @@ export function Hero({ statement, intro, fallback, eyebrow, disciplines, feature
         </div>
       </section>
 
-      {cover && (
+      {image && (
         <figure className="page-x pb-(--section-y)">
           <div className="aspect-3/2 overflow-hidden md:aspect-2/1">
-            <Picture media={cover} sizes="(min-width: 1440px) 1280px, 100vw" className="size-full object-cover" />
+            <Picture media={image} sizes="(min-width: 1440px) 1280px, 100vw" className="size-full object-cover" />
           </div>
-          <figcaption className="mt-4 flex justify-between gap-6 text-sm text-text-muted">
-            <span>
-              <span className="font-display">Fig. 1</span> — {[featured?.title, client && `for ${client}`].filter(Boolean).join(", ")}
-            </span>
-            {featured?.year && <span>{featured.year}</span>}
-          </figcaption>
+          {(caption || detail) && (
+            <figcaption className="mt-4 flex justify-between gap-6 text-sm text-text-muted">
+              <span>
+                <span className="font-display">Fig. 1</span>
+                {caption && <> — {caption}</>}
+              </span>
+              {detail && <span>{detail}</span>}
+            </figcaption>
+          )}
         </figure>
       )}
     </>
