@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import { Icon } from "../Icon";
 
 /** Reading progress along the top, and the way to the printable version. */
 export function ProgressChrome({ slug }: { slug: string }) {
@@ -29,8 +30,9 @@ export function ProgressChrome({ slug }: { slug: string }) {
       <div aria-hidden ref={bar} className="fixed inset-x-0 top-0 z-40 h-0.5 origin-left scale-x-0 bg-text-primary" />
       <a
         href={`/${slug}/document`}
-        className="label fixed right-4 bottom-[max(1rem,env(safe-area-inset-bottom))] z-40 flex min-h-11 items-center border border-border-strong bg-bg-surface px-5 shadow-floating hover:border-text-primary"
+        className="btn fixed right-4 bottom-[max(1rem,env(safe-area-inset-bottom))] z-40 gap-3 border border-border-strong bg-bg-raised pr-5.5 pl-5 shadow-floating hover:border-accent-hover hover:bg-accent"
       >
+        <Icon name="download" />
         Save as PDF
       </a>
     </>

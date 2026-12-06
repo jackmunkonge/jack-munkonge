@@ -15,8 +15,8 @@ export function DrawLine({ className, children }: { className?: string; children
   });
   return (
     <div ref={ref} className={`relative ${className ?? ""}`}>
-      <span aria-hidden className="absolute inset-y-0 left-0 w-px bg-border-default" />
-      <span aria-hidden data-line className="absolute inset-y-0 left-0 w-px origin-top bg-text-primary" />
+      <span aria-hidden className="absolute inset-y-0 left-0 w-px bg-border-strong" />
+      <span aria-hidden data-line className="absolute inset-y-0 left-0 w-px origin-top bg-accent-hover" />
       {children}
     </div>
   );

@@ -6,17 +6,18 @@ import type { ReactNode } from "react";
 // `next.config.ts` ships this folder with the route that draws the PDF.
 const font = (file: string) => path.join(process.cwd(), "lib/pdf/fonts", file);
 
+// Geist has no italic, so emphasis in written text falls back to the upright face.
 Font.register({
   family: "Body",
   fonts: [
-    { src: font("SourceSerif4_400Regular.ttf") },
-    { src: font("SourceSerif4_400Regular_Italic.ttf"), fontStyle: "italic" },
-    { src: font("SourceSerif4_700Bold.ttf"), fontWeight: 700 },
-    { src: font("SourceSerif4_700Bold_Italic.ttf"), fontWeight: 700, fontStyle: "italic" },
+    { src: font("Geist_400Regular.ttf") },
+    { src: font("Geist_400Regular.ttf"), fontStyle: "italic" },
+    { src: font("Geist_700Bold.ttf"), fontWeight: 700 },
+    { src: font("Geist_700Bold.ttf"), fontWeight: 700, fontStyle: "italic" },
   ],
 });
-Font.register({ family: "Display", src: font("InstrumentSerif_400Regular.ttf") });
-Font.register({ family: "Label", src: font("InterTight_500Medium.ttf") });
+Font.register({ family: "Display", src: font("Geist_300Light.ttf") });
+Font.register({ family: "Label", src: font("GeistMono_400Regular.ttf") });
 // Words are not hyphenated. Very long ones, such as addresses, are still allowed to break.
 Font.registerHyphenationCallback((word) => (word.length > 30 ? (word.match(/.{1,15}/g) ?? [word]) : [word]));
 
@@ -24,17 +25,17 @@ Font.registerHyphenationCallback((word) => (word.length > 30 ? (word.match(/.{1,
 export const PAGE_MARGIN = 51;
 export const CONTENT_WIDTH = 595.28 - PAGE_MARGIN * 2;
 
-export const colour = { ink: "#141414", muted: "#68645c", rule: "#d9d5cc" };
-// The body face covers more alphabets than the display face, so it stands in for missing letters.
+export const colour = { ink: "#171614", muted: "#6b665d", rule: "#dad5ca" };
+// The body face stands in for any letter the display face lacks.
 const display = ["Display", "Body"];
 
 export const styles = StyleSheet.create({
   page: { paddingTop: PAGE_MARGIN, paddingHorizontal: PAGE_MARGIN, paddingBottom: PAGE_MARGIN + 14, fontFamily: "Body", fontSize: 11, lineHeight: 1.5, color: colour.ink },
   block: { marginTop: 30 },
   label: { fontFamily: ["Label", "Body"], fontSize: 8, letterSpacing: 1, textTransform: "uppercase", color: colour.muted },
-  title: { fontFamily: display, fontSize: 42, lineHeight: 1.05, marginTop: 8 },
-  heading: { fontFamily: display, fontSize: 24, lineHeight: 1.15, marginTop: 4, marginBottom: 10 },
-  statement: { fontFamily: display, fontSize: 24, lineHeight: 1.2 },
+  title: { fontFamily: display, fontSize: 34, lineHeight: 1.05, letterSpacing: -0.5, marginTop: 8 },
+  heading: { fontFamily: display, fontSize: 19, lineHeight: 1.2, marginTop: 4, marginBottom: 10 },
+  statement: { fontFamily: display, fontSize: 19, lineHeight: 1.25 },
   bold: { fontWeight: 700 },
   muted: { color: colour.muted },
   paragraph: { marginBottom: 8 },

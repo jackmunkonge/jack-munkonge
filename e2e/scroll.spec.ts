@@ -4,7 +4,7 @@ import { E2E_STORY } from "./constants";
 const TEXT = [
   "Cover title for the story", "9 March 2026", "A statement that is long enough", "Context heading", "Context body paragraph.",
   "Approach heading", "Step Four", "Description Four", "Timeline heading", "Last phase", "Investment heading", "£250.50", "£1,250.50",
-  "Work heading", "E2E project", "Image caption", "A quoted sentence.", "Someone · Director", "Next heading", "Final step",
+  "Work heading", "E2E project", "Image caption", "A quoted sentence.", "Someone — Director", "Next heading", "Final step",
 ];
 
 async function open(page: Page, id: string) {
@@ -79,7 +79,7 @@ test("plays through to the end", async ({ page }, info) => {
   await expect(page.getByRole("link", { name: "Reply by email" })).toBeInViewport();
   await expect(page.getByRole("link", { name: "Save as PDF" })).toHaveAttribute("href", `/${E2E_STORY.slug}/document`);
   // Once passed, nothing is left half revealed. Steps slid off to the side by the pinned track are expected.
-  const stillHidden = async () => (await concealed(page)).filter((text) => !/Step|Description|^0\d/.test(text));
+  const stillHidden = async () => (await concealed(page)).filter((text) => !/Step|Description|^No\. 0\d/.test(text));
   await expect.poll(stillHidden).toEqual([]);
   expect(errors).toEqual([]);
 });
