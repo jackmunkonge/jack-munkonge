@@ -21,6 +21,7 @@ export function NextStepsScroll({ block }: BlockProps<"nextSteps">) {
             ))}
           </ol>
         )}
+        {block.message && <p data-actions className="max-w-prose whitespace-pre-line text-lead">{block.message}</p>}
         {(block.email || block.calendarUrl) && (
           <div data-actions className="flex flex-col items-start gap-4 sm:flex-row sm:items-center sm:gap-8">
             {block.email && (

@@ -11,6 +11,7 @@ export function NextStepsDocument({ block }: DocumentProps<"nextSteps">) {
           <Text>{step.text}</Text>
         </NumberedItem>
       ))}
+      {block.message && <Text style={{ marginTop: 6 }}>{block.message}</Text>}
       {block.email && (
         <Text style={{ marginTop: 6 }}>
           Email:{" "}

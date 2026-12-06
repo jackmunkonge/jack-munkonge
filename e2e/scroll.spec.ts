@@ -2,9 +2,11 @@ import { expect, test, type Page } from "@playwright/test";
 import { E2E_STORY } from "./constants";
 
 const TEXT = [
-  "Cover title for the story", "9 March 2026", "A statement that is long enough", "Context heading", "Context body paragraph.",
-  "Approach heading", "Step Four", "Description Four", "Timeline heading", "Last phase", "Investment heading", "£250.50", "£1,250.50",
-  "Work heading", "E2E project", "Image caption", "A quoted sentence.", "Someone — Director", "Next heading", "Final step",
+  "Cover title for the story", "9 March 2026", "Cover subtitle line", "Summary heading", "Summary text that is long enough",
+  "A problem in the client's words.", "Problem point text.", "Figures heading", "Figure text.", "Figures takeaway.",
+  "Comparison lead sentence.", "Before text.", "After text.", "Gallery heading", "Gallery text.", "Scope heading", "Safeguard text.",
+  "Pricing heading", "$1,250", "Option text.", "Timeline heading", "Last phase", "Credentials heading", "Credentials point",
+  "Questions heading", "An answer.", "Highlights headline", "Card text.", "Next heading", "Closing message.", "Final step",
 ];
 
 async function open(page: Page, id: string) {
@@ -44,7 +46,7 @@ test.describe("with reduced motion", () => {
     await open(page, info.testId);
     for (const text of TEXT) await expect(page.getByText(text).first(), text).toBeVisible();
     expect(await concealed(page)).toEqual([]);
-    await expect(page.locator(".pin-spacer, html.lenis, .reveal-line")).toHaveCount(0);
+    await expect(page.locator("html.lenis, .reveal-line")).toHaveCount(0);
     expect(await sideways(page)).toBe(0);
   });
 });
@@ -53,10 +55,8 @@ test("plays through to the end", async ({ page }, info) => {
   const errors: string[] = [];
   page.on("pageerror", (error) => errors.push(error.message));
   await open(page, info.testId);
-  const desktop = info.project.name === "desktop";
 
   await expect(page.locator("html.lenis")).toHaveCount(1);
-  await expect(page.locator(".pin-spacer")).toHaveCount(desktop ? 1 : 0);
 
   // Wheel-sized steps, so every trigger sees the scroll pass it.
   const height = page.viewportSize()!.height;
@@ -67,19 +67,12 @@ test("plays through to the end", async ({ page }, info) => {
     }, height / 3);
     await page.waitForTimeout(60);
     expect(await sideways(page)).toBe(0);
-    if (desktop) {
-      // While the track is pinned, its last step must come fully on screen.
-      const box = await page.getByRole("heading", { name: "Step Four" }).boundingBox();
-      if (box && box.x + box.width <= page.viewportSize()!.width && box.y >= 0 && box.y < height) info.annotations.push({ type: "last-step-seen" });
-    }
     if (done) break;
   }
-  if (desktop) expect(info.annotations.some((a) => a.type === "last-step-seen")).toBe(true);
 
   await expect(page.getByRole("link", { name: "Reply by email" })).toBeInViewport();
   await expect(page.getByRole("link", { name: "Save as PDF" })).toHaveAttribute("href", `/${E2E_STORY.slug}/document`);
-  // Once passed, nothing is left half revealed. Steps slid off to the side by the pinned track are expected.
-  const stillHidden = async () => (await concealed(page)).filter((text) => !/Step|Description|^No\. 0\d/.test(text));
-  await expect.poll(stillHidden).toEqual([]);
+  // Once passed, nothing is left half revealed.
+  await expect.poll(() => concealed(page)).toEqual([]);
   expect(errors).toEqual([]);
 });

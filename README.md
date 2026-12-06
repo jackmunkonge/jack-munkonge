@@ -45,6 +45,7 @@ Without `RESEND_API_KEY`, emails are printed to the terminal instead of sent.
 | `npm run migrate:create` | New migration after changing a collection, global or block |
 | `npm run generate:types` | Refresh `payload-types.ts` |
 | `npm run generate:importmap` | Refresh the admin's import map after adding admin components or plugins |
+| `npm run previews` | Retake the block pictures shown in the admin's block picker (`public/block-previews/`); stop any dev server in this folder first |
 | `npm run seed` | Fill missing content; see the warning in [docs/DEPLOY.md](docs/DEPLOY.md) |
 
 The browser tests need `npx playwright install chromium` once. They start their own server, so **stop
@@ -79,6 +80,12 @@ migrations/            database migrations
 3. Run `npm run generate:types`.
 4. Add the renderers to `blocks/registry.tsx` and `blocks/documentRegistry.tsx`.
 5. Run `npm run migrate:create`, then `npm run migrate`.
+6. Add sample content for it to `lib/block-previews.ts` (the build fails without it), then run `npm run previews`.
+
+A slide with more than one look is one block for each look, named alike (`cover`, `coverSplit`, `coverCentred`) and
+sharing an `admin.group`, so the admin lists them together. The variants of a family may share fields and one
+`Document.tsx` (see `blocks/Stats`). Make sure every picture a block uses is listed in `proposalMedia`
+(`lib/pdf/images.ts`) or it will be missing from the PDF.
 
 ## How a few things work
 
