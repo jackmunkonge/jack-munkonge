@@ -1,8 +1,8 @@
 /** Marks the messages the tests create, so they can be removed afterwards. */
 export const E2E_EMAIL = "e2e@example.invalid";
 
-/** A proposal using every block, and the records it points at. */
-export const E2E_STORY = { slug: "e2e-story", password: "e2e-story-password", project: "e2e-project", alt: "e2e image" };
+/** A proposal using a block of most kinds, and the picture it points at. */
+export const E2E_STORY = { slug: "e2e-story", password: "e2e-story-password", alt: "e2e image" };
 
 /** Proposals created before the tests and removed afterwards. */
 export const E2E_PROPOSALS = {

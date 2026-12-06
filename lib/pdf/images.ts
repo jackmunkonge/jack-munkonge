@@ -14,10 +14,10 @@ export function proposalMedia(proposal: Proposal): Media[] {
     if (media && typeof media === "object") found.set(media.id, media);
   };
   for (const block of proposal.sections ?? []) {
-    if (block.blockType === "image") add(block.media);
-    if (block.blockType === "selectedWork") {
-      for (const project of block.projects) if (typeof project === "object") add(project.cover);
-    }
+    if (block.blockType === "cover" || block.blockType === "coverSplit" || block.blockType === "coverCentred") add(block.logo);
+    if (block.blockType === "coverSplit") add(block.image);
+    if (block.blockType === "galleryFeature" || block.blockType === "galleryGrid") for (const item of block.items) add(item.image);
+    if (block.blockType === "offer" || block.blockType === "credentials") add(block.image);
   }
   return [...found.values()];
 }

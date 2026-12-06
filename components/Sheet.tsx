@@ -55,7 +55,7 @@ export function Sheet({ title, onClose, children, footer }: { title: string; onC
 
   return (
     <div className="max-lg:fixed max-lg:inset-0 max-lg:z-50 max-lg:flex max-lg:items-end">
-      <button type="button" aria-label="Close" tabIndex={-1} onClick={onClose} className="sheet-fade absolute inset-0 bg-black/40 lg:hidden" />
+      <button type="button" aria-label="Close" tabIndex={-1} onClick={onClose} className="sheet-fade absolute inset-0 bg-text-primary/30 lg:hidden" />
       <div
         role="dialog"
         aria-label={title}

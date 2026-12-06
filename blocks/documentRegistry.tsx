@@ -1,30 +1,46 @@
 import type { ComponentType, Key } from "react";
-import { ApproachDocument } from "./Approach/Document";
-import { ContextDocument } from "./Context/Document";
+import { ComparisonDocument } from "./Comparison/Document";
 import { CoverDocument } from "./Cover/Document";
-import { ImageDocument } from "./Image/Document";
-import { InvestmentDocument } from "./Investment/Document";
+import { CredentialsDocument } from "./Credentials/Document";
+import { FaqDocument } from "./Faq/Document";
+import { GalleryDocument } from "./Gallery/Document";
+import { HighlightsDocument } from "./Highlights/Document";
 import { NextStepsDocument } from "./NextSteps/Document";
-import { QuoteDocument } from "./Quote/Document";
-import { SelectedWorkDocument } from "./SelectedWork/Document";
-import { StatementDocument } from "./Statement/Document";
-import { TimelineDocument } from "./Timeline/Document";
+import { OfferDocument } from "./Offer/Document";
+import { PricingDocument } from "./Pricing/Document";
+import { ProblemDocument } from "./Problem/Document";
+import { ScopeDocument } from "./Scope/Document";
+import { StatsDocument } from "./Stats/Document";
+import { SummaryDocument } from "./Summary/Document";
+import { TimelineScheduleDocument } from "./TimelineSchedule/Document";
 import type { DocumentProps, Section } from "./types";
 
 /**
  * The PDF renderers for every block type. Kept apart from the page renderers in `registry.tsx`, so the
- * pages do not load the PDF library.
+ * pages do not load the PDF library. The PDF draws every look of a slide the same way, so they share one.
  */
 export const documentRegistry: { [K in Section["blockType"]]: ComponentType<DocumentProps<K>> } = {
   cover: CoverDocument,
-  statement: StatementDocument,
-  context: ContextDocument,
-  approach: ApproachDocument,
-  timeline: TimelineDocument,
-  investment: InvestmentDocument,
-  selectedWork: SelectedWorkDocument,
-  image: ImageDocument,
-  quote: QuoteDocument,
+  coverSplit: CoverDocument,
+  coverCentred: CoverDocument,
+  summaryList: SummaryDocument,
+  summaryColumns: SummaryDocument,
+  problem: ProblemDocument,
+  statsRow: StatsDocument,
+  statsSplit: StatsDocument,
+  statsSum: StatsDocument,
+  comparisonPanels: ComparisonDocument,
+  comparisonTable: ComparisonDocument,
+  galleryFeature: GalleryDocument,
+  galleryGrid: GalleryDocument,
+  offer: OfferDocument,
+  scope: ScopeDocument,
+  timelineGantt: TimelineScheduleDocument,
+  timelineBands: TimelineScheduleDocument,
+  pricing: PricingDocument,
+  credentials: CredentialsDocument,
+  faq: FaqDocument,
+  highlights: HighlightsDocument,
   nextSteps: NextStepsDocument,
 };
 

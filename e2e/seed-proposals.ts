@@ -24,14 +24,7 @@ for (const [kind, proposal] of Object.entries(E2E_PROPOSALS)) {
 const context = { disableRevalidate: true };
 const data = await sharp({ create: { width: 1600, height: 1100, channels: 3, background: "#7d786e" } }).jpeg().toBuffer();
 const image = await payload.create({ context, collection: "media", data: { alt: E2E_STORY.alt }, file: { data, name: "e2e-image.jpg", mimetype: "image/jpeg", size: data.length } });
-const project = await payload.create({ context, collection: "projects", data: { title: "E2E project", slug: E2E_STORY.project, cover: image.id, featured: false } });
 
-const text = (value: string) => ({
-  root: {
-    type: "root", direction: "ltr" as const, format: "" as const, indent: 0, version: 1,
-    children: [{ type: "paragraph", direction: "ltr", format: "", indent: 0, version: 1, children: [{ type: "text", text: value, detail: 0, format: 0, mode: "normal", style: "", version: 1 }] }],
-  },
-});
 await payload.create({
   collection: "proposals",
   data: {
@@ -41,16 +34,19 @@ await payload.create({
     clientName: "E2E client",
     status: "live",
     sections: [
-      { blockType: "cover", title: "Cover title for the story", date: "2026-03-09T12:00:00.000Z" },
-      { blockType: "statement", sentence: "A statement that is long enough to run over several lines on any screen." },
-      { blockType: "context", heading: "Context heading", body: text("Context body paragraph.") },
-      { blockType: "approach", heading: "Approach heading", steps: ["One", "Two", "Three", "Four"].map((n) => ({ title: `Step ${n}`, description: `Description ${n}` })) },
-      { blockType: "timeline", heading: "Timeline heading", phases: [{ name: "First phase", duration: "2 weeks" }, { name: "Last phase", duration: "3 weeks" }] },
-      { blockType: "investment", heading: "Investment heading", currency: "GBP", items: [{ label: "First item", amount: 1000 }, { label: "Second item", amount: 250.5 }] },
-      { blockType: "selectedWork", heading: "Work heading", projects: [project.id] },
-      { blockType: "image", media: image.id, caption: "Image caption" },
-      { blockType: "quote", quote: "A quoted sentence.", attribution: "Someone", role: "Director" },
-      { blockType: "nextSteps", heading: "Next heading", steps: [{ text: "Final step" }], email: "e2e@example.invalid", calendarUrl: "https://example.invalid/book" },
+      { blockType: "cover", title: "Cover title for the story", subtitle: "Cover subtitle line", date: "2026-03-09T12:00:00.000Z" },
+      { blockType: "summaryList", heading: "Summary heading", items: [{ label: "Summary label", text: "Summary text that is long enough to run over a line." }] },
+      { blockType: "problem", quote: "A problem in the client's words.", attribution: "Problem attribution", points: [{ title: "Problem point", text: "Problem point text." }] },
+      { blockType: "statsRow", heading: "Figures heading", stats: [{ figure: "73%", label: "Figure label", text: "Figure text." }], takeaway: "Figures takeaway.", sources: "Figures source" },
+      { blockType: "comparisonPanels", lead: "Comparison lead sentence.", rows: [{ topic: "Topic", before: "Before text.", after: "After text." }] },
+      { blockType: "galleryFeature", heading: "Gallery heading", items: [{ image: image.id, title: "Gallery title", text: "Gallery text." }] },
+      { blockType: "scope", heading: "Scope heading", safeguards: [{ title: "Safeguard title", text: "Safeguard text." }] },
+      { blockType: "pricing", heading: "Pricing heading", options: [{ name: "Option name", price: "$1,250", description: "Option text." }] },
+      { blockType: "timelineGantt", heading: "Timeline heading", phases: [{ name: "First phase", duration: "Weeks 1\u20132", weeks: 2 }, { name: "Last phase", duration: "Weeks 3\u20135", startWeek: 3, weeks: 3 }] },
+      { blockType: "credentials", heading: "Credentials heading", text: "Credentials text.", points: [{ text: "Credentials point" }] },
+      { blockType: "faq", heading: "Questions heading", items: [{ question: "A question?", answer: "An answer." }] },
+      { blockType: "highlights", headline: "Highlights headline", cards: [{ label: "Card label", figure: "Card figure", text: "Card text." }] },
+      { blockType: "nextSteps", heading: "Next heading", steps: [{ text: "Final step" }], message: "Closing message.", email: "e2e@example.invalid", calendarUrl: "https://example.invalid/book" },
     ],
   },
 });

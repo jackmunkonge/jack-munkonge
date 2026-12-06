@@ -25,7 +25,7 @@ export function MobileMenu() {
               {NAV_LINKS.map((link, index) => (
                 <li key={link.href}>
                   {/* Close without moving focus back, which would fight the jump to the section. */}
-                  <Link href={link.href} autoFocus={index === 0} onClick={() => setOpen(false)} className="flex min-h-14 items-center font-serif text-3xl">
+                  <Link href={link.href} autoFocus={index === 0} onClick={() => setOpen(false)} className="flex min-h-14 items-center font-display text-title">
                     {link.label}
                   </Link>
                 </li>

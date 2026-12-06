@@ -1,25 +1,50 @@
 import type { Block } from "payload";
-import { ApproachBlock } from "./Approach/config";
-import { ContextBlock } from "./Context/config";
-import { CoverBlock } from "./Cover/config";
-import { ImageBlock } from "./Image/config";
-import { InvestmentBlock } from "./Investment/config";
+import { ComparisonPanelsBlock, ComparisonTableBlock } from "./Comparison/config";
+import { CoverBlock, CoverCentredBlock, CoverSplitBlock } from "./Cover/config";
+import { CredentialsBlock } from "./Credentials/config";
+import { FaqBlock } from "./Faq/config";
+import { GalleryFeatureBlock, GalleryGridBlock } from "./Gallery/config";
+import { HighlightsBlock } from "./Highlights/config";
 import { NextStepsBlock } from "./NextSteps/config";
-import { QuoteBlock } from "./Quote/config";
-import { SelectedWorkBlock } from "./SelectedWork/config";
-import { StatementBlock } from "./Statement/config";
-import { TimelineBlock } from "./Timeline/config";
+import { OfferBlock } from "./Offer/config";
+import { PricingBlock } from "./Pricing/config";
+import { ProblemBlock } from "./Problem/config";
+import { ScopeBlock } from "./Scope/config";
+import { StatsRowBlock, StatsSplitBlock, StatsSumBlock } from "./Stats/config";
+import { SummaryColumnsBlock, SummaryListBlock } from "./Summary/config";
+import { TimelineBandsBlock, TimelineGanttBlock } from "./TimelineSchedule/config";
 
-/** Every block a proposal can be built from, in the order the admin offers them. */
-export const proposalBlocks: Block[] = [
+/**
+ * Every block a proposal can be built from, in the order the admin offers them. A slide with more than one
+ * look is one block for each look, sharing a name (`cover`, `coverSplit`, `coverCentred`) and an admin group.
+ */
+const blocks: Block[] = [
   CoverBlock,
-  StatementBlock,
-  ContextBlock,
-  ApproachBlock,
-  TimelineBlock,
-  InvestmentBlock,
-  SelectedWorkBlock,
-  ImageBlock,
-  QuoteBlock,
+  CoverSplitBlock,
+  CoverCentredBlock,
+  SummaryListBlock,
+  SummaryColumnsBlock,
+  ProblemBlock,
+  StatsRowBlock,
+  StatsSplitBlock,
+  StatsSumBlock,
+  ComparisonPanelsBlock,
+  ComparisonTableBlock,
+  GalleryFeatureBlock,
+  GalleryGridBlock,
+  OfferBlock,
+  ScopeBlock,
+  TimelineGanttBlock,
+  TimelineBandsBlock,
+  PricingBlock,
+  CredentialsBlock,
+  FaqBlock,
+  HighlightsBlock,
   NextStepsBlock,
 ];
+
+/** A picture of each block, taken by `npm run previews`, shown in the admin where a block is chosen. */
+export const proposalBlocks: Block[] = blocks.map((block) => ({
+  ...block,
+  admin: { ...block.admin, images: { thumbnail: { url: `/block-previews/${block.slug}.webp`, alt: `What the ${block.labels?.singular ?? block.slug} block looks like` } } },
+}));

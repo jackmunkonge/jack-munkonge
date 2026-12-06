@@ -1,4 +1,5 @@
 import type { Client } from "@/payload-types";
+import { Icon } from "../Icon";
 
 export function ClientList({ clients }: { clients: Client[] }) {
   return (
@@ -6,15 +7,18 @@ export function ClientList({ clients }: { clients: Client[] }) {
       {clients.map((client) => {
         const row = (
           <>
-            <span className="font-serif text-title">{client.name}</span>
-            {client.sector && <span className="label text-text-muted">{client.sector}</span>}
+            <span className="font-display text-title transition-colors group-hover:text-text-accent">{client.name}</span>
+            <span className="label flex items-center gap-7 text-text-muted">
+              {client.sector}
+              {client.url && <Icon name="up-right" size={20} />}
+            </span>
           </>
         );
-        const layout = "flex min-h-16 flex-col justify-between gap-1 py-5 md:flex-row md:items-baseline md:gap-8";
+        const layout = "group flex min-h-16 flex-col justify-between gap-1 py-5 md:flex-row md:items-center md:gap-8 md:py-7";
         return (
           <li key={client.id} className="reveal border-t border-border-default">
             {client.url ? (
-              <a href={client.url} target="_blank" rel="noopener noreferrer" className={`${layout} hover:text-text-muted`}>
+              <a href={client.url} target="_blank" rel="noopener noreferrer" className={layout}>
                 {row}
               </a>
             ) : (

@@ -23,16 +23,16 @@ export function Field({ label, error, multiline, type = "text", ...input }: Fiel
     "aria-invalid": error ? true : undefined,
     "aria-describedby": error ? errorId : undefined,
     // 16px or more, so iOS does not zoom in when the field is focused.
-    className: "w-full rounded-none border-b border-border-strong bg-transparent py-3 text-body outline-none focus:border-text-primary focus-visible:shadow-[0_1px_0_var(--text-primary)] aria-invalid:border-text-primary",
+    className: "w-full rounded-none border-b border-border-strong bg-transparent pt-1.5 pb-3.5 text-body outline-none placeholder:text-text-muted focus:border-border-focus focus-visible:shadow-[0_1px_0_var(--border-focus)] aria-invalid:border-state-error",
   };
   return (
-    <div>
+    <div className="flex flex-col gap-2.5">
       <label htmlFor={id} className="label text-text-muted">
         {label}
       </label>
       {multiline ? <textarea {...props} rows={5} /> : <input {...props} type={type} />}
       {error && (
-        <p id={errorId} className="mt-2 text-sm">
+        <p id={errorId} className="text-sm text-state-error">
           {error}
         </p>
       )}

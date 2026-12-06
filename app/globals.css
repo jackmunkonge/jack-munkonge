@@ -1,44 +1,87 @@
 @import "tailwindcss";
 
-/* A quiet, monochrome palette: images provide the colour. */
+/* Warm paper and ink, with one pastel lilac accent. Ink is for type only: no surface is ever near-black. */
 :root {
-  --bg-canvas: #f5f3ee;
-  --bg-surface: #fbfaf7;
-  --text-primary: #141414;
-  --text-muted: #68645c; /* 5.3:1 on the canvas */
-  --border-default: #d9d5cc;
-  --border-strong: #bdb8ad;
+  --bg-canvas: #f3f0e9;
+  --bg-surface: #faf8f3;
+  --bg-raised: #ffffff;
+  --text-primary: #171614;
+  --text-muted: #6b665d; /* 5:1 on the canvas */
+  --text-on-accent: #171614;
+  --text-accent: #5b4797; /* deep violet; the pastel itself is too light to read as type */
+  --border-default: #dad5ca;
+  --border-strong: #bdb7aa;
+  --border-focus: #171614;
+  --accent: #c2b2e4;
+  --accent-hover: #ab98d6;
+  --state-error: #a3222e;
+  --state-success: #3f6b3a;
   --page-x: clamp(20px, 5vw, 80px);
   --section-y: clamp(72px, 11vw, 176px);
+  --gutter: clamp(16px, 2.2vw, 32px);
+}
+
+/* The one soft band a proposal allows itself (its testimonial). */
+[data-theme="lilac"] {
+  --bg-canvas: #ece6f7;
+  --bg-surface: #f6f3fb;
+  --text-accent: #483877;
+  --border-default: #dbd1ef;
+  --border-strong: #ab98d6;
 }
 
 @theme inline {
   --color-bg-canvas: var(--bg-canvas);
   --color-bg-surface: var(--bg-surface);
+  --color-bg-raised: var(--bg-raised);
   --color-text-primary: var(--text-primary);
   --color-text-muted: var(--text-muted);
+  --color-text-on-accent: var(--text-on-accent);
+  --color-text-accent: var(--text-accent);
   --color-border-default: var(--border-default);
   --color-border-strong: var(--border-strong);
-  --font-serif: var(--font-instrument-serif), ui-serif, Georgia, serif;
-  --font-sans: var(--font-inter-tight), ui-sans-serif, system-ui, sans-serif;
-  --shadow-card: 0 1px 2px rgba(20, 20, 20, 0.06), 0 8px 24px -8px rgba(20, 20, 20, 0.05);
-  --shadow-floating: 0 4px 8px rgba(20, 20, 20, 0.1), 0 24px 48px -12px rgba(20, 20, 20, 0.12);
+  --color-border-focus: var(--border-focus);
+  --color-accent: var(--accent);
+  --color-accent-hover: var(--accent-hover);
+  --color-state-error: var(--state-error);
+  --color-state-success: var(--state-success);
+  --font-sans: var(--font-geist), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, "SFMono-Regular", monospace;
+  --shadow-card: 0 1px 2px rgba(23, 22, 20, 0.06), 0 8px 24px -8px rgba(23, 22, 20, 0.05);
+  --shadow-floating: 0 4px 8px rgba(23, 22, 20, 0.1), 0 24px 48px -12px rgba(23, 22, 20, 0.12);
 }
 
-/* Fluid type: each step scales with the viewport between a phone and a wide desktop. */
+/* Fluid type: each step scales with the viewport between a phone and a wide desktop, and lands on the
+   designed size at 1440px. Light (300) carries the display steps; see the font-display utility. */
 @theme {
-  --text-label: 0.75rem;
+  --text-label: 0.6875rem;
+  --text-label--line-height: 1.4;
   --text-label--letter-spacing: 0.12em;
-  --text-body: clamp(1rem, 0.96rem + 0.2vw, 1.125rem);
+  --text-button: 0.75rem;
+  --text-button--line-height: 1;
+  --text-button--letter-spacing: 0.12em;
+  --text-body: clamp(1rem, 0.9rem + 0.18vw, 1.0625rem);
   --text-body--line-height: 1.6;
-  --text-lead: clamp(1.25rem, 1.1rem + 0.7vw, 1.75rem);
+  --text-lead: clamp(1.1875rem, 1rem + 0.5vw, 1.4375rem);
   --text-lead--line-height: 1.45;
-  --text-title: clamp(2rem, 1.45rem + 2.4vw, 3.75rem);
+  --text-index: 1.1875rem;
+  --text-index--line-height: 1.2;
+  --text-subtitle: clamp(1.25rem, 1.1rem + 0.4vw, 1.5rem);
+  --text-subtitle--line-height: 1.15;
+  --text-title: clamp(1.75rem, 1.1rem + 1.45vw, 2.375rem);
   --text-title--line-height: 1.05;
-  --text-display: clamp(2.75rem, 1.4rem + 5.8vw, 7.25rem);
-  --text-display--line-height: 0.98;
-  --text-cover: clamp(3.25rem, 1rem + 9.5vw, 11rem);
-  --text-cover--line-height: 0.95;
+  --text-section: clamp(2rem, 1rem + 2.45vw, 3.1875rem);
+  --text-section--line-height: 1.02;
+  --text-section--letter-spacing: -0.005em;
+  --text-headline: clamp(2.25rem, 0.9rem + 4.35vw, 4.8125rem);
+  --text-headline--line-height: 0.98;
+  --text-headline--letter-spacing: -0.01em;
+  --text-display: clamp(2.5rem, 1rem + 5.9vw, 6.375rem);
+  --text-display--line-height: 0.96;
+  --text-display--letter-spacing: -0.012em;
+  --text-cover: clamp(3rem, 0.8rem + 9vw, 8.8125rem);
+  --text-cover--line-height: 0.94;
+  --text-cover--letter-spacing: -0.02em;
 }
 
 body {
@@ -57,10 +100,48 @@ body {
 @utility bleed-x {
   margin-inline: calc(var(--page-x) * -1);
 }
+/* Display and title type: the same family as the body, set light. */
+@utility font-display {
+  font-family: var(--font-sans);
+  font-weight: 300;
+}
 @utility label {
+  font-family: var(--font-mono);
   font-size: var(--text-label);
+  line-height: var(--text-label--line-height);
   letter-spacing: var(--text-label--letter-spacing);
   text-transform: uppercase;
+}
+
+/* Buttons: a pastel fill for the one main action, an outline for a second, an underline for a quiet link. */
+@utility btn {
+  display: inline-flex;
+  min-height: 3rem;
+  align-items: center;
+  justify-content: center;
+  gap: 0.875rem;
+  font-family: var(--font-mono);
+  font-size: var(--text-button);
+  line-height: var(--text-button--line-height);
+  letter-spacing: var(--text-button--letter-spacing);
+  text-transform: uppercase;
+  transition: background-color 0.2s, color 0.2s, border-color 0.2s;
+}
+@utility btn-primary {
+  padding-inline: 1.75rem;
+  background: var(--accent);
+  color: var(--text-on-accent);
+  &:hover { background: var(--accent-hover); }
+}
+@utility btn-secondary {
+  padding-inline: 1.75rem;
+  border: 1px solid var(--border-focus);
+  &:hover { background: var(--accent); border-color: var(--accent); }
+}
+@utility btn-link {
+  min-height: 2.75rem;
+  border-bottom: 1px solid var(--border-focus);
+  &:hover { border-color: var(--accent-hover); color: var(--text-accent); }
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -95,7 +176,7 @@ body {
 
 /* Rich text written in the admin; the reset strips these. */
 .rich-text > * + * { margin-top: 1em; }
-.rich-text :is(h1, h2, h3, h4, h5, h6) { font-family: var(--font-serif); font-size: 1.4em; line-height: 1.2; }
+.rich-text :is(h1, h2, h3, h4, h5, h6) { font-weight: 300; font-size: 1.4em; line-height: 1.2; }
 .rich-text ul { list-style: disc; padding-left: 1.25em; }
 .rich-text ol { list-style: decimal; padding-left: 1.25em; }
 .rich-text a { text-decoration: underline; text-underline-offset: 4px; overflow-wrap: anywhere; }

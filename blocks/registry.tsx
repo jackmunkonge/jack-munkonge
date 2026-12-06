@@ -1,27 +1,43 @@
 import type { ComponentType, Key } from "react";
-import { ApproachScroll } from "./Approach/Scroll";
-import { ContextScroll } from "./Context/Scroll";
-import { CoverScroll } from "./Cover/Scroll";
-import { ImageScroll } from "./Image/Scroll";
-import { InvestmentScroll } from "./Investment/Scroll";
+import { ComparisonPanelsScroll, ComparisonTableScroll } from "./Comparison/Scroll";
+import { CoverCentredScroll, CoverScroll, CoverSplitScroll } from "./Cover/Scroll";
+import { CredentialsScroll } from "./Credentials/Scroll";
+import { FaqScroll } from "./Faq/Scroll";
+import { GalleryFeatureScroll, GalleryGridScroll } from "./Gallery/Scroll";
+import { HighlightsScroll } from "./Highlights/Scroll";
 import { NextStepsScroll } from "./NextSteps/Scroll";
-import { QuoteScroll } from "./Quote/Scroll";
-import { SelectedWorkScroll } from "./SelectedWork/Scroll";
-import { StatementScroll } from "./Statement/Scroll";
-import { TimelineScroll } from "./Timeline/Scroll";
+import { OfferScroll } from "./Offer/Scroll";
+import { PricingScroll } from "./Pricing/Scroll";
+import { ProblemScroll } from "./Problem/Scroll";
+import { ScopeScroll } from "./Scope/Scroll";
+import { StatsRowScroll, StatsSplitScroll, StatsSumScroll } from "./Stats/Scroll";
+import { SummaryColumnsScroll, SummaryListScroll } from "./Summary/Scroll";
+import { TimelineBandsScroll, TimelineGanttScroll } from "./TimelineSchedule/Scroll";
 import type { BlockProps, Section } from "./types";
 
 /** The renderers for every block type. A new block is one folder and one entry here. */
 export const blockRegistry: { [K in Section["blockType"]]: { Scroll: ComponentType<BlockProps<K>> } } = {
   cover: { Scroll: CoverScroll },
-  statement: { Scroll: StatementScroll },
-  context: { Scroll: ContextScroll },
-  approach: { Scroll: ApproachScroll },
-  timeline: { Scroll: TimelineScroll },
-  investment: { Scroll: InvestmentScroll },
-  selectedWork: { Scroll: SelectedWorkScroll },
-  image: { Scroll: ImageScroll },
-  quote: { Scroll: QuoteScroll },
+  coverSplit: { Scroll: CoverSplitScroll },
+  coverCentred: { Scroll: CoverCentredScroll },
+  summaryList: { Scroll: SummaryListScroll },
+  summaryColumns: { Scroll: SummaryColumnsScroll },
+  problem: { Scroll: ProblemScroll },
+  statsRow: { Scroll: StatsRowScroll },
+  statsSplit: { Scroll: StatsSplitScroll },
+  statsSum: { Scroll: StatsSumScroll },
+  comparisonPanels: { Scroll: ComparisonPanelsScroll },
+  comparisonTable: { Scroll: ComparisonTableScroll },
+  galleryFeature: { Scroll: GalleryFeatureScroll },
+  galleryGrid: { Scroll: GalleryGridScroll },
+  offer: { Scroll: OfferScroll },
+  scope: { Scroll: ScopeScroll },
+  timelineGantt: { Scroll: TimelineGanttScroll },
+  timelineBands: { Scroll: TimelineBandsScroll },
+  pricing: { Scroll: PricingScroll },
+  credentials: { Scroll: CredentialsScroll },
+  faq: { Scroll: FaqScroll },
+  highlights: { Scroll: HighlightsScroll },
   nextSteps: { Scroll: NextStepsScroll },
 };
 

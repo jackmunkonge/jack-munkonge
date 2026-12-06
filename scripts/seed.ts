@@ -142,46 +142,40 @@ async function seed() {
         preparedFor: "The Northfold team",
         date: new Date().toISOString(),
         sections: [
-          { blockType: "cover", title: "A new home for Northfold", clientName: "Northfold Studio", date: new Date().toISOString() },
-          { blockType: "statement", sentence: "The work should feel as considered as the buildings it describes." },
+          { blockType: "cover", title: "A new home for Northfold", subtitle: "A proposal for a site that matches the work", clientName: "Northfold Studio", date: new Date().toISOString() },
           {
-            blockType: "context",
-            label: "Context",
-            heading: "A site that has fallen behind the practice",
-            body: richText("The current site no longer reflects the work.", "Updating it takes a developer."),
-          },
-          {
-            blockType: "approach",
-            heading: "Approach",
-            steps: [
-              { title: "Listen", description: "Interviews and a review of the existing material." },
-              { title: "Shape", description: "Structure, type and a working prototype." },
-              { title: "Build", description: "Production build, content and launch." },
-            ],
-          },
-          {
-            blockType: "timeline",
-            heading: "Timeline",
-            phases: [
-              { name: "Discovery", duration: "2 weeks" },
-              { name: "Design", duration: "3 weeks" },
-              { name: "Build", duration: "5 weeks" },
-            ],
-          },
-          {
-            blockType: "investment",
-            heading: "Investment",
-            currency: "GBP",
+            blockType: "summaryList",
+            heading: "The short version",
             items: [
-              { label: "Discovery", amount: 3000 },
-              { label: "Design", amount: 6000 },
-              { label: "Build", amount: 11000 },
+              { label: "The problem", text: "The current site no longer reflects the work." },
+              { label: "The proposal", text: "A new site, designed and built in ten weeks." },
+              { label: "The outcome", text: "A site the practice can update without a developer." },
             ],
-            note: "Placeholder figures.",
           },
-          { blockType: "selectedWork", heading: "Selected work", projects: projectIds },
-          { blockType: "image", media: image, caption: "A placeholder image." },
-          { blockType: "quote", quote: "They made the complicated feel obvious.", attribution: "A former client", role: "Director" },
+          {
+            blockType: "galleryFeature",
+            heading: "What it looks like",
+            items: [{ image, title: "Homepage", text: "A placeholder picture." }],
+            note: "Mockups are indicative.",
+          },
+          {
+            blockType: "timelineGantt",
+            heading: "Ten weeks, start to launch",
+            phases: [
+              { name: "Discovery", duration: "Weeks 1\u20132", startWeek: 1, weeks: 2 },
+              { name: "Design", duration: "Weeks 3\u20135", startWeek: 3, weeks: 3 },
+              { name: "Build", duration: "Weeks 6\u201310", startWeek: 6, weeks: 5 },
+            ],
+          },
+          {
+            blockType: "pricing",
+            heading: "What you can buy",
+            options: [
+              { name: "Discovery", price: "\u00a33,000", description: "Interviews and a written brief." },
+              { name: "Full project", price: "\u00a320,000", description: "Discovery, design and build.", featured: true },
+            ],
+            paymentNote: "Placeholder figures.",
+          },
           {
             blockType: "nextSteps",
             heading: "Next steps",

@@ -267,14 +267,26 @@ export interface Proposal {
   sections?:
     | (
         | CoverBlock
-        | StatementBlock
-        | ContextBlock
-        | ApproachBlock
-        | TimelineBlock
-        | InvestmentBlock
-        | SelectedWorkBlock
-        | ImageBlock
-        | QuoteBlock
+        | CoverSplitBlock
+        | CoverCentredBlock
+        | SummaryListBlock
+        | SummaryColumnsBlock
+        | ProblemBlock
+        | StatsRowBlock
+        | StatsSplitBlock
+        | StatsSumBlock
+        | ComparisonPanelsBlock
+        | ComparisonTableBlock
+        | GalleryFeatureBlock
+        | GalleryGridBlock
+        | OfferBlock
+        | ScopeBlock
+        | TimelineGanttBlock
+        | TimelineBandsBlock
+        | PricingBlock
+        | CredentialsBlock
+        | FaqBlock
+        | HighlightsBlock
         | NextStepsBlock
       )[]
     | null;
@@ -287,136 +299,508 @@ export interface Proposal {
  */
 export interface CoverBlock {
   title: string;
+  /**
+   * A line under the title.
+   */
+  subtitle?: string | null;
   clientName?: string | null;
   date?: string | null;
+  logo?: (number | null) | Media;
   id?: string | null;
   blockName?: string | null;
   blockType: 'cover';
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "StatementBlock".
+ * via the `definition` "CoverSplitBlock".
  */
-export interface StatementBlock {
-  sentence: string;
+export interface CoverSplitBlock {
+  title: string;
+  /**
+   * A line under the title.
+   */
+  subtitle?: string | null;
+  clientName?: string | null;
+  date?: string | null;
+  logo?: (number | null) | Media;
+  /**
+   * Fills the right side.
+   */
+  image?: (number | null) | Media;
   id?: string | null;
   blockName?: string | null;
-  blockType: 'statement';
+  blockType: 'coverSplit';
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "ContextBlock".
+ * via the `definition` "CoverCentredBlock".
  */
-export interface ContextBlock {
-  label?: string | null;
-  heading: string;
-  body: {
-    root: {
-      type: string;
-      children: {
-        type: any;
-        version: number;
-        [k: string]: unknown;
-      }[];
-      direction: ('ltr' | 'rtl') | null;
-      format: 'left' | 'start' | 'center' | 'right' | 'end' | 'justify' | '';
-      indent: number;
-      version: number;
-    };
-    [k: string]: unknown;
-  };
+export interface CoverCentredBlock {
+  title: string;
+  /**
+   * A line under the title.
+   */
+  subtitle?: string | null;
+  clientName?: string | null;
+  date?: string | null;
+  logo?: (number | null) | Media;
   id?: string | null;
   blockName?: string | null;
-  blockType: 'context';
+  blockType: 'coverCentred';
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "ApproachBlock".
+ * via the `definition` "SummaryListBlock".
  */
-export interface ApproachBlock {
+export interface SummaryListBlock {
   heading: string;
-  steps: {
-    title: string;
-    description?: string | null;
+  items: {
+    /**
+     * For example: The problem
+     */
+    label: string;
+    text: string;
     id?: string | null;
   }[];
   id?: string | null;
   blockName?: string | null;
-  blockType: 'approach';
+  blockType: 'summaryList';
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "TimelineBlock".
+ * via the `definition` "SummaryColumnsBlock".
  */
-export interface TimelineBlock {
+export interface SummaryColumnsBlock {
+  heading: string;
+  items: {
+    /**
+     * For example: The problem
+     */
+    label: string;
+    text: string;
+    id?: string | null;
+  }[];
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'summaryColumns';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "ProblemBlock".
+ */
+export interface ProblemBlock {
+  quote: string;
+  attribution?: string | null;
+  /**
+   * Shown as cards under the quote.
+   */
+  points?:
+    | {
+        title: string;
+        text?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'problem';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "StatsRowBlock".
+ */
+export interface StatsRowBlock {
+  heading: string;
+  stats: {
+    /**
+     * For example: 73%
+     */
+    figure: string;
+    label: string;
+    text?: string | null;
+    id?: string | null;
+  }[];
+  takeaway?: string | null;
+  /**
+   * One source per line. Shown small at the foot.
+   */
+  sources?: string | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'statsRow';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "StatsSplitBlock".
+ */
+export interface StatsSplitBlock {
+  heading: string;
+  takeaway?: string | null;
+  stats: {
+    /**
+     * For example: 73%
+     */
+    figure: string;
+    label: string;
+    text?: string | null;
+    id?: string | null;
+  }[];
+  /**
+   * One source per line. Shown small at the foot.
+   */
+  sources?: string | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'statsSplit';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "StatsSumBlock".
+ */
+export interface StatsSumBlock {
+  heading: string;
+  /**
+   * A worked example as the headline. For example: 1,000 visitors × 1–2% = 10–20 orders
+   */
+  lead?: string | null;
+  /**
+   * Shown under the lead.
+   */
+  leadNote?: string | null;
+  stats: {
+    /**
+     * For example: 73%
+     */
+    figure: string;
+    label: string;
+    text?: string | null;
+    id?: string | null;
+  }[];
+  takeaway?: string | null;
+  /**
+   * One source per line. Shown small at the foot.
+   */
+  sources?: string | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'statsSum';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "ComparisonPanelsBlock".
+ */
+export interface ComparisonPanelsBlock {
+  lead: string;
+  beforeLabel?: string | null;
+  afterLabel?: string | null;
+  rows: {
+    /**
+     * Names the row in the table.
+     */
+    topic: string;
+    before: string;
+    after: string;
+    id?: string | null;
+  }[];
+  excludedLabel?: string | null;
+  excluded?:
+    | {
+        text: string;
+        id?: string | null;
+      }[]
+    | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'comparisonPanels';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "ComparisonTableBlock".
+ */
+export interface ComparisonTableBlock {
+  lead: string;
+  beforeLabel?: string | null;
+  afterLabel?: string | null;
+  rows: {
+    /**
+     * Names the row in the table.
+     */
+    topic: string;
+    before: string;
+    after: string;
+    id?: string | null;
+  }[];
+  excludedLabel?: string | null;
+  excluded?:
+    | {
+        text: string;
+        id?: string | null;
+      }[]
+    | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'comparisonTable';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "GalleryFeatureBlock".
+ */
+export interface GalleryFeatureBlock {
+  heading: string;
+  /**
+   * Each picture opens full screen when a visitor clicks it.
+   */
+  items: {
+    image: number | Media;
+    title: string;
+    text?: string | null;
+    id?: string | null;
+  }[];
+  /**
+   * A small note under the pictures.
+   */
+  note?: string | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'galleryFeature';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "GalleryGridBlock".
+ */
+export interface GalleryGridBlock {
+  heading: string;
+  /**
+   * Each picture opens full screen when a visitor clicks it.
+   */
+  items: {
+    image: number | Media;
+    title: string;
+    text?: string | null;
+    id?: string | null;
+  }[];
+  /**
+   * A small note under the pictures.
+   */
+  note?: string | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'galleryGrid';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "OfferBlock".
+ */
+export interface OfferBlock {
+  label: string;
+  heading: string;
+  text?: string | null;
+  /**
+   * For example: $1,500–$2,000
+   */
+  price: string;
+  /**
+   * Short facts beside the price, such as Effort: 40–50 hours.
+   */
+  facts?:
+    | {
+        label: string;
+        value: string;
+        id?: string | null;
+      }[]
+    | null;
+  includes?: string | null;
+  /**
+   * For example: Credited against the full build.
+   */
+  credit?: string | null;
+  image?: (number | null) | Media;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'offer';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "ScopeBlock".
+ */
+export interface ScopeBlock {
+  label?: string | null;
+  heading: string;
+  /**
+   * For example: Built on Shopify.
+   */
+  note?: string | null;
+  includedLabel?: string | null;
+  included?:
+    | {
+        text: string;
+        id?: string | null;
+      }[]
+    | null;
+  safeguardsLabel?: string | null;
+  safeguards: {
+    title: string;
+    text?: string | null;
+    id?: string | null;
+  }[];
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'scope';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "TimelineGanttBlock".
+ */
+export interface TimelineGanttBlock {
   heading: string;
   phases: {
     name: string;
     /**
-     * For example: 2 weeks
+     * For example: Weeks 1–3
      */
     duration: string;
-    description?: string | null;
+    /**
+     * The first week of the phase. Left blank, it follows the one before.
+     */
+    startWeek?: number | null;
+    /**
+     * How many weeks it lasts.
+     */
+    weeks: number;
     id?: string | null;
   }[];
-  id?: string | null;
-  blockName?: string | null;
-  blockType: 'timeline';
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "InvestmentBlock".
- */
-export interface InvestmentBlock {
-  heading: string;
-  currency: 'GBP' | 'USD' | 'EUR';
   /**
-   * The total is added up from these lines.
+   * Short notes under the timeline.
    */
-  items: {
-    label: string;
-    description?: string | null;
-    amount: number;
+  notes?:
+    | {
+        text: string;
+        id?: string | null;
+      }[]
+    | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'timelineGantt';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "TimelineBandsBlock".
+ */
+export interface TimelineBandsBlock {
+  heading: string;
+  phases: {
+    name: string;
+    /**
+     * For example: Weeks 1–3
+     */
+    duration: string;
+    /**
+     * The first week of the phase. Left blank, it follows the one before.
+     */
+    startWeek?: number | null;
+    /**
+     * How many weeks it lasts.
+     */
+    weeks: number;
     id?: string | null;
   }[];
-  note?: string | null;
+  /**
+   * Short notes under the timeline.
+   */
+  notes?:
+    | {
+        text: string;
+        id?: string | null;
+      }[]
+    | null;
   id?: string | null;
   blockName?: string | null;
-  blockType: 'investment';
+  blockType: 'timelineBands';
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "SelectedWorkBlock".
+ * via the `definition` "PricingBlock".
  */
-export interface SelectedWorkBlock {
+export interface PricingBlock {
   heading: string;
-  projects: (number | Project)[];
+  /**
+   * Each option is a card. Prices are text, so ranges and monthly fees fit.
+   */
+  options: {
+    name: string;
+    price: string;
+    description?: string | null;
+    /**
+     * Highlights this card in the accent colour.
+     */
+    featured?: boolean | null;
+    id?: string | null;
+  }[];
+  paymentHeading?: string | null;
+  paymentNote?: string | null;
   id?: string | null;
   blockName?: string | null;
-  blockType: 'selectedWork';
+  blockType: 'pricing';
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "ImageBlock".
+ * via the `definition` "CredentialsBlock".
  */
-export interface ImageBlock {
-  media: number | Media;
-  caption?: string | null;
+export interface CredentialsBlock {
+  label?: string | null;
+  heading: string;
+  text?: string | null;
+  points?:
+    | {
+        text: string;
+        id?: string | null;
+      }[]
+    | null;
+  /**
+   * Use a picture of your own work.
+   */
+  image?: (number | null) | Media;
   id?: string | null;
   blockName?: string | null;
-  blockType: 'image';
+  blockType: 'credentials';
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "QuoteBlock".
+ * via the `definition` "FaqBlock".
  */
-export interface QuoteBlock {
-  quote: string;
-  attribution: string;
-  role?: string | null;
+export interface FaqBlock {
+  label?: string | null;
+  heading: string;
+  items: {
+    question: string;
+    answer: string;
+    id?: string | null;
+  }[];
   id?: string | null;
   blockName?: string | null;
-  blockType: 'quote';
+  blockType: 'faq';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "HighlightsBlock".
+ */
+export interface HighlightsBlock {
+  label?: string | null;
+  headline: string;
+  /**
+   * Short cards under the headline.
+   */
+  cards?:
+    | {
+        label: string;
+        figure: string;
+        text?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'highlights';
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -430,6 +814,10 @@ export interface NextStepsBlock {
         id?: string | null;
       }[]
     | null;
+  /**
+   * A closing line above the buttons.
+   */
+  message?: string | null;
   email?: string | null;
   calendarUrl?: string | null;
   id?: string | null;
@@ -685,14 +1073,26 @@ export interface ProposalsSelect<T extends boolean = true> {
     | T
     | {
         cover?: T | CoverBlockSelect<T>;
-        statement?: T | StatementBlockSelect<T>;
-        context?: T | ContextBlockSelect<T>;
-        approach?: T | ApproachBlockSelect<T>;
-        timeline?: T | TimelineBlockSelect<T>;
-        investment?: T | InvestmentBlockSelect<T>;
-        selectedWork?: T | SelectedWorkBlockSelect<T>;
-        image?: T | ImageBlockSelect<T>;
-        quote?: T | QuoteBlockSelect<T>;
+        coverSplit?: T | CoverSplitBlockSelect<T>;
+        coverCentred?: T | CoverCentredBlockSelect<T>;
+        summaryList?: T | SummaryListBlockSelect<T>;
+        summaryColumns?: T | SummaryColumnsBlockSelect<T>;
+        problem?: T | ProblemBlockSelect<T>;
+        statsRow?: T | StatsRowBlockSelect<T>;
+        statsSplit?: T | StatsSplitBlockSelect<T>;
+        statsSum?: T | StatsSumBlockSelect<T>;
+        comparisonPanels?: T | ComparisonPanelsBlockSelect<T>;
+        comparisonTable?: T | ComparisonTableBlockSelect<T>;
+        galleryFeature?: T | GalleryFeatureBlockSelect<T>;
+        galleryGrid?: T | GalleryGridBlockSelect<T>;
+        offer?: T | OfferBlockSelect<T>;
+        scope?: T | ScopeBlockSelect<T>;
+        timelineGantt?: T | TimelineGanttBlockSelect<T>;
+        timelineBands?: T | TimelineBandsBlockSelect<T>;
+        pricing?: T | PricingBlockSelect<T>;
+        credentials?: T | CredentialsBlockSelect<T>;
+        faq?: T | FaqBlockSelect<T>;
+        highlights?: T | HighlightsBlockSelect<T>;
         nextSteps?: T | NextStepsBlockSelect<T>;
       };
   updatedAt?: T;
@@ -704,77 +1104,212 @@ export interface ProposalsSelect<T extends boolean = true> {
  */
 export interface CoverBlockSelect<T extends boolean = true> {
   title?: T;
+  subtitle?: T;
   clientName?: T;
   date?: T;
+  logo?: T;
   id?: T;
   blockName?: T;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "StatementBlock_select".
+ * via the `definition` "CoverSplitBlock_select".
  */
-export interface StatementBlockSelect<T extends boolean = true> {
-  sentence?: T;
+export interface CoverSplitBlockSelect<T extends boolean = true> {
+  title?: T;
+  subtitle?: T;
+  clientName?: T;
+  date?: T;
+  logo?: T;
+  image?: T;
   id?: T;
   blockName?: T;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "ContextBlock_select".
+ * via the `definition` "CoverCentredBlock_select".
  */
-export interface ContextBlockSelect<T extends boolean = true> {
-  label?: T;
+export interface CoverCentredBlockSelect<T extends boolean = true> {
+  title?: T;
+  subtitle?: T;
+  clientName?: T;
+  date?: T;
+  logo?: T;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "SummaryListBlock_select".
+ */
+export interface SummaryListBlockSelect<T extends boolean = true> {
   heading?: T;
-  body?: T;
-  id?: T;
-  blockName?: T;
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "ApproachBlock_select".
- */
-export interface ApproachBlockSelect<T extends boolean = true> {
-  heading?: T;
-  steps?:
-    | T
-    | {
-        title?: T;
-        description?: T;
-        id?: T;
-      };
-  id?: T;
-  blockName?: T;
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "TimelineBlock_select".
- */
-export interface TimelineBlockSelect<T extends boolean = true> {
-  heading?: T;
-  phases?:
-    | T
-    | {
-        name?: T;
-        duration?: T;
-        description?: T;
-        id?: T;
-      };
-  id?: T;
-  blockName?: T;
-}
-/**
- * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "InvestmentBlock_select".
- */
-export interface InvestmentBlockSelect<T extends boolean = true> {
-  heading?: T;
-  currency?: T;
   items?:
     | T
     | {
         label?: T;
-        description?: T;
-        amount?: T;
+        text?: T;
+        id?: T;
+      };
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "SummaryColumnsBlock_select".
+ */
+export interface SummaryColumnsBlockSelect<T extends boolean = true> {
+  heading?: T;
+  items?:
+    | T
+    | {
+        label?: T;
+        text?: T;
+        id?: T;
+      };
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "ProblemBlock_select".
+ */
+export interface ProblemBlockSelect<T extends boolean = true> {
+  quote?: T;
+  attribution?: T;
+  points?:
+    | T
+    | {
+        title?: T;
+        text?: T;
+        id?: T;
+      };
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "StatsRowBlock_select".
+ */
+export interface StatsRowBlockSelect<T extends boolean = true> {
+  heading?: T;
+  stats?:
+    | T
+    | {
+        figure?: T;
+        label?: T;
+        text?: T;
+        id?: T;
+      };
+  takeaway?: T;
+  sources?: T;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "StatsSplitBlock_select".
+ */
+export interface StatsSplitBlockSelect<T extends boolean = true> {
+  heading?: T;
+  takeaway?: T;
+  stats?:
+    | T
+    | {
+        figure?: T;
+        label?: T;
+        text?: T;
+        id?: T;
+      };
+  sources?: T;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "StatsSumBlock_select".
+ */
+export interface StatsSumBlockSelect<T extends boolean = true> {
+  heading?: T;
+  lead?: T;
+  leadNote?: T;
+  stats?:
+    | T
+    | {
+        figure?: T;
+        label?: T;
+        text?: T;
+        id?: T;
+      };
+  takeaway?: T;
+  sources?: T;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "ComparisonPanelsBlock_select".
+ */
+export interface ComparisonPanelsBlockSelect<T extends boolean = true> {
+  lead?: T;
+  beforeLabel?: T;
+  afterLabel?: T;
+  rows?:
+    | T
+    | {
+        topic?: T;
+        before?: T;
+        after?: T;
+        id?: T;
+      };
+  excludedLabel?: T;
+  excluded?:
+    | T
+    | {
+        text?: T;
+        id?: T;
+      };
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "ComparisonTableBlock_select".
+ */
+export interface ComparisonTableBlockSelect<T extends boolean = true> {
+  lead?: T;
+  beforeLabel?: T;
+  afterLabel?: T;
+  rows?:
+    | T
+    | {
+        topic?: T;
+        before?: T;
+        after?: T;
+        id?: T;
+      };
+  excludedLabel?: T;
+  excluded?:
+    | T
+    | {
+        text?: T;
+        id?: T;
+      };
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "GalleryFeatureBlock_select".
+ */
+export interface GalleryFeatureBlockSelect<T extends boolean = true> {
+  heading?: T;
+  items?:
+    | T
+    | {
+        image?: T;
+        title?: T;
+        text?: T;
         id?: T;
       };
   note?: T;
@@ -783,32 +1318,188 @@ export interface InvestmentBlockSelect<T extends boolean = true> {
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "SelectedWorkBlock_select".
+ * via the `definition` "GalleryGridBlock_select".
  */
-export interface SelectedWorkBlockSelect<T extends boolean = true> {
+export interface GalleryGridBlockSelect<T extends boolean = true> {
   heading?: T;
-  projects?: T;
+  items?:
+    | T
+    | {
+        image?: T;
+        title?: T;
+        text?: T;
+        id?: T;
+      };
+  note?: T;
   id?: T;
   blockName?: T;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "ImageBlock_select".
+ * via the `definition` "OfferBlock_select".
  */
-export interface ImageBlockSelect<T extends boolean = true> {
-  media?: T;
-  caption?: T;
+export interface OfferBlockSelect<T extends boolean = true> {
+  label?: T;
+  heading?: T;
+  text?: T;
+  price?: T;
+  facts?:
+    | T
+    | {
+        label?: T;
+        value?: T;
+        id?: T;
+      };
+  includes?: T;
+  credit?: T;
+  image?: T;
   id?: T;
   blockName?: T;
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "QuoteBlock_select".
+ * via the `definition` "ScopeBlock_select".
  */
-export interface QuoteBlockSelect<T extends boolean = true> {
-  quote?: T;
-  attribution?: T;
-  role?: T;
+export interface ScopeBlockSelect<T extends boolean = true> {
+  label?: T;
+  heading?: T;
+  note?: T;
+  includedLabel?: T;
+  included?:
+    | T
+    | {
+        text?: T;
+        id?: T;
+      };
+  safeguardsLabel?: T;
+  safeguards?:
+    | T
+    | {
+        title?: T;
+        text?: T;
+        id?: T;
+      };
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "TimelineGanttBlock_select".
+ */
+export interface TimelineGanttBlockSelect<T extends boolean = true> {
+  heading?: T;
+  phases?:
+    | T
+    | {
+        name?: T;
+        duration?: T;
+        startWeek?: T;
+        weeks?: T;
+        id?: T;
+      };
+  notes?:
+    | T
+    | {
+        text?: T;
+        id?: T;
+      };
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "TimelineBandsBlock_select".
+ */
+export interface TimelineBandsBlockSelect<T extends boolean = true> {
+  heading?: T;
+  phases?:
+    | T
+    | {
+        name?: T;
+        duration?: T;
+        startWeek?: T;
+        weeks?: T;
+        id?: T;
+      };
+  notes?:
+    | T
+    | {
+        text?: T;
+        id?: T;
+      };
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "PricingBlock_select".
+ */
+export interface PricingBlockSelect<T extends boolean = true> {
+  heading?: T;
+  options?:
+    | T
+    | {
+        name?: T;
+        price?: T;
+        description?: T;
+        featured?: T;
+        id?: T;
+      };
+  paymentHeading?: T;
+  paymentNote?: T;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "CredentialsBlock_select".
+ */
+export interface CredentialsBlockSelect<T extends boolean = true> {
+  label?: T;
+  heading?: T;
+  text?: T;
+  points?:
+    | T
+    | {
+        text?: T;
+        id?: T;
+      };
+  image?: T;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "FaqBlock_select".
+ */
+export interface FaqBlockSelect<T extends boolean = true> {
+  label?: T;
+  heading?: T;
+  items?:
+    | T
+    | {
+        question?: T;
+        answer?: T;
+        id?: T;
+      };
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "HighlightsBlock_select".
+ */
+export interface HighlightsBlockSelect<T extends boolean = true> {
+  label?: T;
+  headline?: T;
+  cards?:
+    | T
+    | {
+        label?: T;
+        figure?: T;
+        text?: T;
+        id?: T;
+      };
   id?: T;
   blockName?: T;
 }
@@ -824,6 +1515,7 @@ export interface NextStepsBlockSelect<T extends boolean = true> {
         text?: T;
         id?: T;
       };
+  message?: T;
   email?: T;
   calendarUrl?: T;
   id?: T;

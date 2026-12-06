@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { Gate } from "@/components/proposal/Gate";
 import { Placeholder } from "@/components/proposal/Placeholder";
 import { ScrollProposal } from "@/components/proposal/ScrollProposal";
+import { getSettings } from "@/lib/content";
 import { hasAccess } from "@/lib/proposal-session";
 import { findViewableProposal, getProposalContent } from "@/lib/proposals";
 import { unlock } from "./actions";
@@ -24,7 +25,7 @@ export default async function ProposalPage({ params }: PageProps<"/[proposal]">)
   return (
     <main>
       {!unlocked ? (
-        <Gate clientName={proposal.clientName} action={unlock.bind(null, proposal.slug)} />
+        <Gate clientName={proposal.clientName} email={(await getSettings()).email} action={unlock.bind(null, proposal.slug)} />
       ) : proposal.sections?.length ? (
         <ScrollProposal proposal={await getProposalContent(proposal.id)} />
       ) : (

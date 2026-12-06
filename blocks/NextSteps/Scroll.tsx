@@ -1,36 +1,37 @@
+import { Icon } from "@/components/Icon";
 import { FadeUp } from "@/components/motion/FadeUp";
 import { RevealLines } from "@/components/motion/RevealLines";
 import type { BlockProps } from "../types";
 
-const button = "label flex min-h-12 items-center justify-center border border-text-primary px-8 transition-colors";
-
 export function NextStepsScroll({ block }: BlockProps<"nextSteps">) {
   return (
-    <section className="page-x section-y grid gap-12 border-t border-border-default md:grid-cols-12 md:gap-8">
-      <div className="md:col-span-5">
-        <RevealLines className="font-serif text-display text-balance wrap-break-word">{block.heading}</RevealLines>
+    <section className="page-x section-y grid gap-12 bg-bg-surface md:grid-cols-12 md:gap-8">
+      <div className="flex flex-col gap-4 md:col-span-4">
+        <RevealLines className="font-display text-section text-balance wrap-break-word">{block.heading}</RevealLines>
+        <p className="text-text-muted">Reply when you are ready. Nothing starts until the scope is agreed.</p>
       </div>
-      <FadeUp targets="li, [data-actions]" className="md:col-span-6 md:col-start-7">
+      <FadeUp targets="li, [data-actions]" className="flex flex-col gap-12 md:col-span-7 md:col-start-6">
         {Boolean(block.steps?.length) && (
-          <ol>
+          <ol className="border-b border-border-default">
             {block.steps!.map((step, index) => (
-              <li key={step.id ?? index} className="flex gap-6 border-t border-border-default py-5 text-lead wrap-anywhere">
-                <span className="label pt-2 text-text-muted">{String(index + 1).padStart(2, "0")}</span>
-                {step.text}
+              <li key={step.id ?? index} className="flex items-center gap-8 border-t border-border-default py-5.5 wrap-anywhere">
+                <span className="font-display text-index text-text-accent">{String(index + 1).padStart(2, "0")}</span>
+                <span className="font-display text-subtitle">{step.text}</span>
               </li>
             ))}
           </ol>
         )}
+        {block.message && <p data-actions className="max-w-prose whitespace-pre-line text-lead">{block.message}</p>}
         {(block.email || block.calendarUrl) && (
-          <div data-actions className="mt-8 flex flex-col gap-4 sm:flex-row">
+          <div data-actions className="flex flex-col items-start gap-4 sm:flex-row sm:items-center sm:gap-8">
             {block.email && (
-              <a href={`mailto:${block.email}`} className={`${button} bg-text-primary text-bg-canvas hover:bg-transparent hover:text-text-primary`}>
-                Reply by email
+              <a href={`mailto:${block.email}`} className="btn btn-primary">
+                Reply by email <Icon name="arrow-right" />
               </a>
             )}
             {block.calendarUrl && (
-              <a href={block.calendarUrl} target="_blank" rel="noopener noreferrer" className={`${button} hover:bg-text-primary hover:text-bg-canvas`}>
-                Book a time
+              <a href={block.calendarUrl} target="_blank" rel="noopener noreferrer" className="btn btn-link">
+                Book a time <Icon name="arrow-right" />
               </a>
             )}
           </div>

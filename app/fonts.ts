@@ -1,6 +1,7 @@
-import { Instrument_Serif, Inter_Tight } from "next/font/google";
+import { Geist, Geist_Mono } from "next/font/google";
 
-const serif = Instrument_Serif({ variable: "--font-instrument-serif", subsets: ["latin"], weight: "400", style: ["normal", "italic"] });
-const sans = Inter_Tight({ variable: "--font-inter-tight", subsets: ["latin"] });
+// One family for everything: Light for display and titles, Regular for reading, Mono for labels and buttons.
+const sans = Geist({ variable: "--font-geist", subsets: ["latin"] });
+const mono = Geist_Mono({ variable: "--font-geist-mono", subsets: ["latin"] });
 
-export const fontVariables = `${serif.variable} ${sans.variable}`;
+export const fontVariables = `${sans.variable} ${mono.variable}`;
