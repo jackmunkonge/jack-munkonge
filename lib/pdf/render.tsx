@@ -23,7 +23,9 @@ export function renderProposalPdf(proposal: Proposal, images: Map<number, PdfIma
         {sections.map((section, index) => renderDocument(section, { proposal, images }, section.id ?? index))}
         <Text
           fixed
-          style={[styles.label, { position: "absolute", bottom: PAGE_MARGIN / 2, right: PAGE_MARGIN }]}
+          // A fixed width: the text is measured before the page count is known, so a width taken from its content
+          // is too narrow once "9 / 9" becomes "10 / 12", and the letters then stack into a column.
+          style={[styles.label, { position: "absolute", bottom: PAGE_MARGIN / 2, right: PAGE_MARGIN, width: 80, height: 12, textAlign: "right" }]}
           render={({ pageNumber, totalPages }) => `${pageNumber} / ${totalPages}`}
         />
       </Page>

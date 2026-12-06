@@ -67,4 +67,12 @@ describe("proposal PDF", () => {
     const long = { ...proposal, sections: [{ blockType: "faq", heading: "Long", items: [{ question: "Long?", answer: "word ".repeat(4000) }] }] } as unknown as Proposal;
     expect(pages(await render(long))).toBeGreaterThan(2);
   });
+
+  it("numbers the pages of a long document", async () => {
+    // The page number is measured before the page count is known. Once the PDF passed ten pages its height had
+    // grown past what a PDF can hold, and making the file failed.
+    const long = { ...proposal, sections: [{ blockType: "faq", heading: "Long", items: [{ question: "Long?", answer: "word ".repeat(12000) }] }] } as unknown as Proposal;
+    const pdf = await render(long);
+    expect(pages(pdf)).toBeGreaterThan(10);
+  });
 });
