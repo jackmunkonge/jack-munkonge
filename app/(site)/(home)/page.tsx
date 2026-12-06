@@ -25,6 +25,7 @@ export default async function HomePage() {
         eyebrow={settings.tagline}
         disciplines={disciplines}
         featured={homepage.projects[0]}
+        feature={homepage.feature}
       />
 
       <section id="work" aria-labelledby="work-heading" className="page-x scroll-mt-4 pb-(--section-y)">

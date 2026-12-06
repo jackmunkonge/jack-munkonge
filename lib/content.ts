@@ -38,6 +38,7 @@ export async function getHomepage() {
   return {
     heroStatement: homepage.heroStatement,
     intro: homepage.intro,
+    feature: homepage.feature,
     clientsHeading: homepage.clientsHeading || "Clients",
     projects,
     clients,

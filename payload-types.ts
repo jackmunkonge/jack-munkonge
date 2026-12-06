@@ -1622,6 +1622,17 @@ export interface Homepage {
     [k: string]: unknown;
   } | null;
   intro?: string | null;
+  /**
+   * The wide image beneath the introduction. Left empty, it shows the first featured project's cover.
+   */
+  feature?: {
+    image?: (number | null) | Media;
+    caption?: string | null;
+    /**
+     * Shown at the right of the caption, such as a year.
+     */
+    detail?: string | null;
+  };
   featuredProjects?: (number | Project)[] | null;
   clientsHeading?: string | null;
   clients?: (number | Client)[] | null;
@@ -1651,6 +1662,13 @@ export interface SiteSettingsSelect<T extends boolean = true> {
 export interface HomepageSelect<T extends boolean = true> {
   heroStatement?: T;
   intro?: T;
+  feature?:
+    | T
+    | {
+        image?: T;
+        caption?: T;
+        detail?: T;
+      };
   featuredProjects?: T;
   clientsHeading?: T;
   clients?: T;
