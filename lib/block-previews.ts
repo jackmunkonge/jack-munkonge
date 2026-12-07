@@ -68,7 +68,7 @@ export const previewBlocks = {
   comparisonTable: compare,
   galleryFeature: gallery,
   galleryGrid: gallery,
-  offer: { label: "Paid trial", heading: "A clickable prototype of your store", text: "Looks and works like the real thing, with no real orders and no payments.", price: "$1,500–$2,000", facts: [{ label: "Effort", value: "40–50 hours" }, { label: "Time", value: "2–3 weeks" }], includes: "Homepage, product page, cart and checkout.", credit: "Credited against the full build.", image: picture },
+  offer: { label: "Paid trial", heading: "A clickable prototype of your store", text: "Looks and works like the real thing, with no real orders and no payments.", price: "$1,500–$2,000", facts: [{ label: "Effort", value: "40–50 hours" }, { label: "Time", value: "2–3 weeks" }], includes: "Homepage, product page, cart and checkout.", credit: "Credited to your full build if you go ahead", image: picture },
   scope: { label: "Scope and timeline", heading: "First production version in 3 months.", note: "Built on a platform you own.", includedLabel: "Included", included: [{ text: "Storefront" }, { text: "Catalogue" }, { text: "Cart and checkout" }, { text: "Payments" }], safeguardsLabel: "How this is structured", safeguards: [{ title: "Fixed written scope", text: "Anything off the list is a separate change." }, { title: "Fortnightly demos", text: "No disappearing until release." }, { title: "Built-in buffer", text: "Ten weeks of work in a twelve-week plan." }, { title: "Yours from day one", text: "Accounts, code and data in your name." }] },
   timelineGantt: schedule,
   timelineBands: schedule,

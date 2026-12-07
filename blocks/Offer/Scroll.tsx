@@ -16,10 +16,19 @@ export function OfferScroll({ block }: BlockProps<"offer">) {
         <h2 className="font-display text-section text-balance wrap-break-word">{block.heading}</h2>
         {block.text && <p className="max-w-prose whitespace-pre-line text-lead text-text-muted">{block.text}</p>}
         <dl className="border-b border-border-default">
-          <div className="flex items-baseline justify-between gap-6 border-t border-border-default py-4">
-            <dt className="label text-text-muted">Price</dt>
-            <dd className="font-display text-title">{block.price}</dd>
-          </div>
+          {block.credit ? (
+            // A price with a credit line is a deposit, so it leads, on its own band.
+            <div className="flex flex-col gap-2 bg-bg-canvas px-6 py-6 md:px-8">
+              <dt className="label text-text-accent">Deposit on the full build</dt>
+              <dd className="font-display text-section wrap-break-word">{block.price}</dd>
+              <dd className="font-display text-index text-text-accent">{block.credit}</dd>
+            </div>
+          ) : (
+            <div className="flex items-baseline justify-between gap-6 border-t border-border-default py-4">
+              <dt className="label text-text-muted">Price</dt>
+              <dd className="font-display text-title">{block.price}</dd>
+            </div>
+          )}
           {block.facts?.map((fact, index) => (
             <div key={fact.id ?? index} className="flex items-baseline justify-between gap-6 border-t border-border-default py-4">
               <dt className="label text-text-muted">{fact.label}</dt>
@@ -28,7 +37,6 @@ export function OfferScroll({ block }: BlockProps<"offer">) {
           ))}
         </dl>
         {block.includes && <p className="whitespace-pre-line">{block.includes}</p>}
-        {block.credit && <p className="text-text-accent">{block.credit}</p>}
       </FadeUp>
     </section>
   );

@@ -611,7 +611,7 @@ export interface OfferBlock {
     | null;
   includes?: string | null;
   /**
-   * For example: Credited against the full build.
+   * Makes the price a deposit and shows this under it. For example: Credited to your full build if you go ahead.
    */
   credit?: string | null;
   image?: (number | null) | Media;
