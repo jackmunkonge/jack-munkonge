@@ -4,6 +4,7 @@ import * as migration_20261204_200813_rate_limits from './20261204_200813_rate_l
 import * as migration_20261206_195809_slide_blocks from './20261206_195809_slide_blocks';
 import * as migration_20261206_195814_remove_old_blocks from './20261206_195814_remove_old_blocks';
 import * as migration_20261206_202059 from './20261206_202059';
+import * as migration_20261207_160511_gallery_stack from './20261207_160511_gallery_stack';
 
 export const migrations = [
   {
@@ -34,6 +35,11 @@ export const migrations = [
   {
     up: migration_20261206_202059.up,
     down: migration_20261206_202059.down,
-    name: '20261206_202059'
+    name: '20261206_202059',
+  },
+  {
+    up: migration_20261207_160511_gallery_stack.up,
+    down: migration_20261207_160511_gallery_stack.down,
+    name: '20261207_160511_gallery_stack'
   },
 ];

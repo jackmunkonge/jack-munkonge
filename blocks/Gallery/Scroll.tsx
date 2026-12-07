@@ -18,3 +18,20 @@ export function GalleryGridScroll({ block }: BlockProps<"galleryGrid">) {
   const items = itemsOf(block);
   return items.length > 0 ? <Gallery heading={block.heading} layout="grid" items={items} note={block.note} /> : null;
 }
+
+/** One picture in front of the names of the others. */
+export function GalleryStackScroll({ block }: BlockProps<"galleryStack">) {
+  if (typeof block.image !== "object") return null;
+  return (
+    <Gallery
+      layout="stack"
+      label={block.label}
+      heading={block.heading}
+      text={block.text}
+      items={[{ id: block.id ?? "shown", media: block.image, title: block.title, text: block.caption }]}
+      later={block.later.map((screen, index) => ({ id: screen.id ?? String(index), title: screen.title }))}
+      laterLabel={block.laterLabel}
+      note={block.note}
+    />
+  );
+}

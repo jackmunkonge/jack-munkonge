@@ -11,12 +11,11 @@ export interface GalleryItem {
   text?: string | null;
 }
 
-interface GalleryProps {
-  heading: string;
-  layout: "feature" | "grid";
-  items: GalleryItem[];
-  note?: string | null;
-}
+type GalleryProps = { heading: string; items: GalleryItem[]; note?: string | null } & (
+  | { layout: "feature" | "grid" }
+  /** One picture, with the screens held back named behind it. */
+  | { layout: "stack"; label?: string | null; text?: string | null; later: { id: string; title: string }[]; laterLabel?: string | null }
+);
 
 const fullSrc = (media: Media) => media.sizes?.hero?.url ?? media.url ?? "";
 
@@ -29,7 +28,8 @@ function Shot({ item, index, sizes, className, open }: { item: GalleryItem; inde
   );
 }
 
-export function Gallery({ heading, layout, items, note }: GalleryProps) {
+export function Gallery(props: GalleryProps) {
+  const { heading, layout, items, note } = props;
   const dialog = useRef<HTMLDialogElement>(null);
   const [current, setCurrent] = useState<number | null>(null);
   const count = items.length;
@@ -61,9 +61,42 @@ export function Gallery({ heading, layout, items, note }: GalleryProps) {
     </>
   );
 
+  const title = <h2 className="font-display text-section text-balance wrap-break-word">{heading}</h2>;
+
   const body =
-    layout === "grid" ? (
-      <ul className="grid gap-6 md:grid-cols-2">
+    props.layout === "stack" ? (
+      <div className="grid gap-10 md:grid-cols-12 md:items-center md:gap-(--gutter)">
+        <div className="flex flex-col items-start gap-6 md:col-span-4">
+          {props.label && <p className="label text-text-accent">{props.label}</p>}
+          {title}
+          {props.text && <p className="whitespace-pre-line text-text-muted">{props.text}</p>}
+          {note_}
+        </div>
+        <div className="flex flex-col md:col-span-8">
+          {/* Furthest back first, each a little narrower than the one in front of it. */}
+          <ul>
+            {props.later.map((screen, index) => (
+              <li key={screen.id} style={{ marginInline: `${(props.later.length - index) * 0.75}rem` }} className="border border-b-0 border-border-default bg-bg-surface px-4 py-3">
+                <p className="label text-text-accent wrap-break-word">
+                  {screen.title}
+                  {props.laterLabel && ` · ${props.laterLabel}`}
+                </p>
+              </li>
+            ))}
+          </ul>
+          <figure className="border border-border-default bg-bg-surface">
+            <div aria-hidden className="flex gap-1.5 p-3">
+              {[0, 1, 2].map((dot) => (
+                <span key={dot} className="size-2 rounded-full bg-border-default" />
+              ))}
+            </div>
+            <Shot item={items[0]} index={0} sizes="(min-width: 768px) 60vw, 100vw" open={setCurrent} className="aspect-16/10 w-full" />
+            <figcaption className="flex flex-col gap-2 p-5">{caption(items[0])}</figcaption>
+          </figure>
+        </div>
+      </div>
+    ) : layout === "grid" ? (
+      <ul className={`grid gap-6 ${count > 1 ? "md:grid-cols-2" : ""}`}>
         {items.map((item, index) => (
           <li key={item.id} className="flex flex-col gap-5 bg-bg-surface p-5 md:flex-row md:items-end md:gap-6">
             <Shot item={item} index={index} sizes="(min-width: 768px) 22vw, 90vw" open={setCurrent} className="aspect-4/3 md:w-1/2 md:shrink-0" />
@@ -73,7 +106,7 @@ export function Gallery({ heading, layout, items, note }: GalleryProps) {
       </ul>
     ) : (
       <div className="grid gap-10 md:grid-cols-12 md:gap-(--gutter)">
-        <div className="flex flex-col gap-5 md:col-span-8">
+        <div className={`flex flex-col gap-5 ${count > 1 ? "md:col-span-8" : "md:col-span-12"}`}>
           <Shot item={items[0]} index={0} sizes="(min-width: 768px) 60vw, 100vw" open={setCurrent} className="aspect-4/3" />
           <div className="flex flex-col gap-2 md:flex-row md:items-baseline md:gap-8">{caption(items[0])}</div>
         </div>
@@ -91,10 +124,10 @@ export function Gallery({ heading, layout, items, note }: GalleryProps) {
     );
 
   return (
-    <section data-theme={layout === "grid" ? "lilac" : undefined} className={`page-x section-y flex flex-col gap-12 ${layout === "grid" ? "bg-bg-canvas" : "border-t border-border-default"}`}>
-      <h2 className="font-display text-section text-balance wrap-break-word">{heading}</h2>
+    <section data-theme={layout === "feature" ? undefined : "lilac"} className={`page-x section-y flex flex-col gap-12 ${layout === "feature" ? "border-t border-border-default" : "bg-bg-canvas"}`}>
+      {layout !== "stack" && title}
       {body}
-      {note_}
+      {layout !== "stack" && note_}
       <dialog
         ref={dialog}
         data-lenis-prevent
@@ -111,7 +144,8 @@ export function Gallery({ heading, layout, items, note }: GalleryProps) {
           <div className="flex h-full flex-col gap-4 p-4 md:p-8">
             <div className="flex items-center justify-between gap-4">
               <p className="label text-text-muted">
-                {shown.title} · {(current ?? 0) + 1} / {count}
+                {shown.title}
+                {count > 1 && ` · ${(current ?? 0) + 1} / ${count}`}
               </p>
               <button type="button" onClick={() => setCurrent(null)} className="btn btn-secondary">
                 Close

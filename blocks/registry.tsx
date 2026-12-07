@@ -3,7 +3,7 @@ import { ComparisonPanelsScroll, ComparisonTableScroll } from "./Comparison/Scro
 import { CoverCentredScroll, CoverScroll, CoverSplitScroll } from "./Cover/Scroll";
 import { CredentialsScroll } from "./Credentials/Scroll";
 import { FaqScroll } from "./Faq/Scroll";
-import { GalleryFeatureScroll, GalleryGridScroll } from "./Gallery/Scroll";
+import { GalleryFeatureScroll, GalleryGridScroll, GalleryStackScroll } from "./Gallery/Scroll";
 import { HighlightsScroll } from "./Highlights/Scroll";
 import { NextStepsScroll } from "./NextSteps/Scroll";
 import { OfferScroll } from "./Offer/Scroll";
@@ -30,6 +30,7 @@ export const blockRegistry: { [K in Section["blockType"]]: { Scroll: ComponentTy
   comparisonTable: { Scroll: ComparisonTableScroll },
   galleryFeature: { Scroll: GalleryFeatureScroll },
   galleryGrid: { Scroll: GalleryGridScroll },
+  galleryStack: { Scroll: GalleryStackScroll },
   offer: { Scroll: OfferScroll },
   scope: { Scroll: ScopeScroll },
   timelineGantt: { Scroll: TimelineGanttScroll },

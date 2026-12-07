@@ -279,6 +279,7 @@ export interface Proposal {
         | ComparisonTableBlock
         | GalleryFeatureBlock
         | GalleryGridBlock
+        | GalleryStackBlock
         | OfferBlock
         | ScopeBlock
         | TimelineGanttBlock
@@ -586,6 +587,42 @@ export interface GalleryGridBlock {
   id?: string | null;
   blockName?: string | null;
   blockType: 'galleryGrid';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "GalleryStackBlock".
+ */
+export interface GalleryStackBlock {
+  label?: string | null;
+  heading: string;
+  text?: string | null;
+  /**
+   * Opens full screen when a visitor clicks it.
+   */
+  image: number | Media;
+  /**
+   * The name of the screen shown. For example: Homepage
+   */
+  title: string;
+  caption?: string | null;
+  /**
+   * Screens held back. Only their names are shown, stacked behind the picture.
+   */
+  later: {
+    title: string;
+    id?: string | null;
+  }[];
+  /**
+   * Follows each held-back name.
+   */
+  laterLabel?: string | null;
+  /**
+   * A small note under the text.
+   */
+  note?: string | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'galleryStack';
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -1085,6 +1122,7 @@ export interface ProposalsSelect<T extends boolean = true> {
         comparisonTable?: T | ComparisonTableBlockSelect<T>;
         galleryFeature?: T | GalleryFeatureBlockSelect<T>;
         galleryGrid?: T | GalleryGridBlockSelect<T>;
+        galleryStack?: T | GalleryStackBlockSelect<T>;
         offer?: T | OfferBlockSelect<T>;
         scope?: T | ScopeBlockSelect<T>;
         timelineGantt?: T | TimelineGanttBlockSelect<T>;
@@ -1330,6 +1368,28 @@ export interface GalleryGridBlockSelect<T extends boolean = true> {
         text?: T;
         id?: T;
       };
+  note?: T;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "GalleryStackBlock_select".
+ */
+export interface GalleryStackBlockSelect<T extends boolean = true> {
+  label?: T;
+  heading?: T;
+  text?: T;
+  image?: T;
+  title?: T;
+  caption?: T;
+  later?:
+    | T
+    | {
+        title?: T;
+        id?: T;
+      };
+  laterLabel?: T;
   note?: T;
   id?: T;
   blockName?: T;

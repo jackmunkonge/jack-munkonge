@@ -17,6 +17,7 @@ export function proposalMedia(proposal: Proposal): Media[] {
     if (block.blockType === "cover" || block.blockType === "coverSplit" || block.blockType === "coverCentred") add(block.logo);
     if (block.blockType === "coverSplit") add(block.image);
     if (block.blockType === "galleryFeature" || block.blockType === "galleryGrid") for (const item of block.items) add(item.image);
+    if (block.blockType === "galleryStack") add(block.image);
     if (block.blockType === "offer" || block.blockType === "credentials") add(block.image);
   }
   return [...found.values()];

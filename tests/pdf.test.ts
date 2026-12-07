@@ -19,6 +19,7 @@ const proposal = {
     { blockType: "problem", quote: "Overwhelmed.", attribution: "Client", points: [{ title: "Time", text: "Every order." }] },
     { blockType: "statsSum", heading: "Figures", lead: "1,000 \u00d7 2%", leadNote: "About 20", stats: [{ figure: "73%", label: "Social", text: "Find products." }], takeaway: "Own the store.", sources: "A\nB" },
     { blockType: "comparisonTable", lead: "Before and after", rows: [{ topic: "Orders", before: "DMs", after: "Checkout" }], excluded: [{ text: "App" }] },
+    { blockType: "galleryStack", heading: "One screen", image: media, title: "Home", caption: "A page.", later: [{ title: "Checkout" }], laterLabel: "On the call" },
     { blockType: "galleryGrid", heading: "Screens", items: [{ image: media, title: "Home", text: "A page." }], note: "Indicative." },
     { blockType: "offer", label: "Trial", heading: "A prototype", price: "$1,500", facts: [{ label: "Time", value: "2 weeks" }], includes: "Pages", credit: "Credited", image: media },
     { blockType: "scope", heading: "Three months", included: [{ text: "Storefront" }], safeguards: [{ title: "Fixed scope", text: "Written down." }] },
