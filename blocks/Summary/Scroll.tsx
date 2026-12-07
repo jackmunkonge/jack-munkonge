@@ -14,7 +14,7 @@ export function SummaryListScroll({ block }: BlockProps<"summaryList">) {
         <ul className="border-b border-border-default">
           {block.items.map((item, index) => (
             <li key={item.id ?? index} className="grid gap-3 border-t border-border-default py-8 md:grid-cols-12 md:gap-8">
-              <p className="label text-text-accent md:col-span-3 md:pt-3">{item.label}</p>
+              <p className="label text-[1.125rem] text-text-accent md:col-span-3 md:pt-2">{item.label}</p>
               <p className="font-display text-title wrap-break-word whitespace-pre-line md:col-span-9">{item.text}</p>
             </li>
           ))}
