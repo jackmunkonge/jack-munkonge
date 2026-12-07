@@ -23,3 +23,27 @@ export function GalleryDocument({ block, images }: DocumentProps<"galleryFeature
     </View>
   );
 }
+
+export function GalleryStackDocument({ block, images }: DocumentProps<"galleryStack">) {
+  const image = typeof block.image === "object" ? images.get(block.image.id) : undefined;
+  return (
+    <View style={styles.block}>
+      <Heading label={block.label ?? undefined}>{block.heading}</Heading>
+      {block.text && <Text style={styles.paragraph}>{block.text}</Text>}
+      {image && <FittedImage image={image} />}
+      <View style={{ marginTop: 6, marginBottom: 12 }} wrap={!keepTogether(block.title, block.caption)}>
+        <Text style={styles.bold}>{block.title}</Text>
+        {block.caption && <Text>{block.caption}</Text>}
+      </View>
+      {block.later.map((screen, index) => (
+        <View key={screen.id ?? index} style={styles.rule} wrap={false}>
+          <Text>
+            {screen.title}
+            {block.laterLabel ? ` · ${block.laterLabel}` : ""}
+          </Text>
+        </View>
+      ))}
+      {block.note && <Text style={styles.muted}>{block.note}</Text>}
+    </View>
+  );
+}

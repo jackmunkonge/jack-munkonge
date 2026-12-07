@@ -19,7 +19,7 @@ export const OfferBlock: Block = {
       ],
     },
     { name: "includes", type: "textarea" },
-    { name: "credit", type: "text", admin: { description: "For example: Credited against the full build." } },
+    { name: "credit", type: "text", admin: { description: "Makes the price a deposit and shows this under it. For example: Credited to your full build if you go ahead." } },
     { name: "image", type: "upload", relationTo: "media" },
   ],
 };

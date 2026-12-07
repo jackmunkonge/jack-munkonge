@@ -3,9 +3,10 @@ import { ComparisonDocument } from "./Comparison/Document";
 import { CoverDocument } from "./Cover/Document";
 import { CredentialsDocument } from "./Credentials/Document";
 import { FaqDocument } from "./Faq/Document";
-import { GalleryDocument } from "./Gallery/Document";
+import { GalleryDocument, GalleryStackDocument } from "./Gallery/Document";
 import { HighlightsDocument } from "./Highlights/Document";
 import { NextStepsDocument } from "./NextSteps/Document";
+import { ObjectionsDocument } from "./Objections/Document";
 import { OfferDocument } from "./Offer/Document";
 import { PricingDocument } from "./Pricing/Document";
 import { ProblemDocument } from "./Problem/Document";
@@ -33,6 +34,8 @@ export const documentRegistry: { [K in Section["blockType"]]: ComponentType<Docu
   comparisonTable: ComparisonDocument,
   galleryFeature: GalleryDocument,
   galleryGrid: GalleryDocument,
+  galleryStack: GalleryStackDocument,
+  objections: ObjectionsDocument,
   offer: OfferDocument,
   scope: ScopeDocument,
   timelineGantt: TimelineScheduleDocument,

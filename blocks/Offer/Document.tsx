@@ -10,9 +10,8 @@ export function OfferDocument({ block, images }: DocumentProps<"offer">) {
     <View style={styles.block}>
       <Heading label={block.label}>{block.heading}</Heading>
       {block.text && <Text style={styles.paragraph}>{block.text}</Text>}
-      <Rows rows={[{ title: "Price", aside: block.price }, ...(block.facts ?? []).map((fact) => ({ key: fact.id, title: fact.label, aside: fact.value }))]} />
+      <Rows rows={[{ title: block.credit ? "Deposit on the full build" : "Price", aside: block.price, text: block.credit }, ...(block.facts ?? []).map((fact) => ({ key: fact.id, title: fact.label, aside: fact.value }))]} />
       {block.includes && <Text style={{ marginTop: 8 }}>{block.includes}</Text>}
-      {block.credit && <Text style={[styles.bold, { marginTop: 6 }]}>{block.credit}</Text>}
       {image && (
         <View style={{ marginTop: 10 }}>
           <FittedImage image={image} />
