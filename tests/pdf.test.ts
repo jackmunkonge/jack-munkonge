@@ -1,7 +1,7 @@
 import sharp from "sharp";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { proposalMedia, toPdfImage } from "@/lib/pdf/images";
-import { renderProposalPdf } from "@/lib/pdf/render";
+import { opensWithCover, renderProposalPdf } from "@/lib/pdf/render";
 import type { Proposal } from "@/payload-types";
 
 const media = { id: 7, alt: "picture" };
@@ -61,6 +61,12 @@ describe("proposal PDF", () => {
     expect(fonts.length).toBeGreaterThan(0);
     // Embedded subsets carry a six-letter tag; a bare name would rely on the reader's own fonts.
     for (const font of fonts) expect(font).toMatch(/^[A-Z]{6}\+/);
+  });
+
+  it("does not repeat the title when a cover has it", () => {
+    for (const blockType of ["cover", "coverSplit", "coverCentred"]) expect(opensWithCover([{ blockType }] as unknown as Proposal["sections"])).toBe(true);
+    expect(opensWithCover([{ blockType: "faq" }] as unknown as Proposal["sections"])).toBe(false);
+    expect(opensWithCover([])).toBe(false);
   });
 
   it("runs long content onto more pages", async () => {
