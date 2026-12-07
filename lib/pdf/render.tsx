@@ -4,6 +4,9 @@ import type { Proposal } from "../../payload-types";
 import type { PdfImage } from "./images";
 import { PAGE_MARGIN, styles } from "./theme";
 
+/** Every cover look carries the title itself; without one, the PDF opens with a plain title block. */
+export const opensWithCover = (sections: Proposal["sections"]) => Boolean(sections?.[0]?.blockType.startsWith("cover"));
+
 /**
  * The proposal as an A4 PDF. The same content always gives the same bytes: fonts and pictures are embedded,
  * and the file is dated from the proposal rather than the clock.
@@ -11,10 +14,11 @@ import { PAGE_MARGIN, styles } from "./theme";
 export function renderProposalPdf(proposal: Proposal, images: Map<number, PdfImage>) {
   const sections = proposal.sections ?? [];
   const updated = new Date(proposal.updatedAt);
+  const hasCover = opensWithCover(sections);
   return renderToBuffer(
     <Document title={proposal.title} language="en-GB" creationDate={updated} modificationDate={updated}>
       <Page size="A4" style={styles.page}>
-        {sections[0]?.blockType !== "cover" && (
+        {!hasCover && (
           <View style={styles.block}>
             <Text style={styles.label}>Prepared for {proposal.clientName}</Text>
             <Text style={styles.title}>{proposal.title}</Text>
