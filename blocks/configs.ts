@@ -6,6 +6,7 @@ import { FaqBlock } from "./Faq/config";
 import { GalleryFeatureBlock, GalleryGridBlock, GalleryStackBlock } from "./Gallery/config";
 import { HighlightsBlock } from "./Highlights/config";
 import { NextStepsBlock } from "./NextSteps/config";
+import { ObjectionsBlock } from "./Objections/config";
 import { OfferBlock } from "./Offer/config";
 import { PricingBlock } from "./Pricing/config";
 import { ProblemBlock } from "./Problem/config";
@@ -33,6 +34,7 @@ const blocks: Block[] = [
   GalleryFeatureBlock,
   GalleryGridBlock,
   GalleryStackBlock,
+  ObjectionsBlock,
   OfferBlock,
   ScopeBlock,
   TimelineGanttBlock,

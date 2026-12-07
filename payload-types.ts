@@ -280,6 +280,7 @@ export interface Proposal {
         | GalleryFeatureBlock
         | GalleryGridBlock
         | GalleryStackBlock
+        | ObjectionsBlock
         | OfferBlock
         | ScopeBlock
         | TimelineGanttBlock
@@ -623,6 +624,39 @@ export interface GalleryStackBlock {
   id?: string | null;
   blockName?: string | null;
   blockType: 'galleryStack';
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "ObjectionsBlock".
+ */
+export interface ObjectionsBlock {
+  label?: string | null;
+  heading: string;
+  objections: {
+    /**
+     * The doubt in the client's words, with its quotation marks.
+     */
+    quote: string;
+    answer: string;
+    id?: string | null;
+  }[];
+  /**
+   * A line above the checklist.
+   */
+  checksLabel?: string | null;
+  /**
+   * Numbered cards under the answers.
+   */
+  checks?:
+    | {
+        title: string;
+        text?: string | null;
+        id?: string | null;
+      }[]
+    | null;
+  id?: string | null;
+  blockName?: string | null;
+  blockType: 'objections';
 }
 /**
  * This interface was referenced by `Config`'s JSON-Schema
@@ -1123,6 +1157,7 @@ export interface ProposalsSelect<T extends boolean = true> {
         galleryFeature?: T | GalleryFeatureBlockSelect<T>;
         galleryGrid?: T | GalleryGridBlockSelect<T>;
         galleryStack?: T | GalleryStackBlockSelect<T>;
+        objections?: T | ObjectionsBlockSelect<T>;
         offer?: T | OfferBlockSelect<T>;
         scope?: T | ScopeBlockSelect<T>;
         timelineGantt?: T | TimelineGanttBlockSelect<T>;
@@ -1391,6 +1426,31 @@ export interface GalleryStackBlockSelect<T extends boolean = true> {
       };
   laterLabel?: T;
   note?: T;
+  id?: T;
+  blockName?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "ObjectionsBlock_select".
+ */
+export interface ObjectionsBlockSelect<T extends boolean = true> {
+  label?: T;
+  heading?: T;
+  objections?:
+    | T
+    | {
+        quote?: T;
+        answer?: T;
+        id?: T;
+      };
+  checksLabel?: T;
+  checks?:
+    | T
+    | {
+        title?: T;
+        text?: T;
+        id?: T;
+      };
   id?: T;
   blockName?: T;
 }
