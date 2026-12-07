@@ -38,7 +38,7 @@ const server = process.env.PREVIEW_URL
 
 try {
   await mkdir(OUT, { recursive: true });
-  await waitFor(`${base}/block-previews/statement`, server);
+  await waitFor(`${base}/block-previews/${previewTypes[0]}`, server);
 
   const browser = await chromium.launch();
   // Reduced motion, so every line is already in place instead of waiting to be scrolled to.
